@@ -38,7 +38,7 @@
     --text-lg: 1.8rem;
     --text-xl: 2.4rem;
     --text-2xl: 3.2rem;
-    --text-3xl: clamp(4.2rem, 6vw, 8rem);
+    --text-3xl: clamp(3.6rem, 4.8vw, 6.4rem);
 
     /* Biseles y brillos */
     --cut-sm: 8px;

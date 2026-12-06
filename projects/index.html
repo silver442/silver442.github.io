@@ -32,10 +32,10 @@
         href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/devicon.min.css">
-    <link rel="stylesheet" href="/css/tokens.css?v=3.3">
-    <link rel="stylesheet" href="/css/base.css?v=3.3">
-    <link rel="stylesheet" href="/css/hud.css?v=3.3">
-    <link rel="stylesheet" href="/css/sections.css?v=3.3">
+    <link rel="stylesheet" href="/css/tokens.css?v=3.4">
+    <link rel="stylesheet" href="/css/base.css?v=3.4">
+    <link rel="stylesheet" href="/css/hud.css?v=3.4">
+    <link rel="stylesheet" href="/css/sections.css?v=3.4">
 </head>
 
 <body>
@@ -139,7 +139,8 @@
                 <div class="projects__main">
                     <p class="visually-hidden" id="filter-status" role="status" aria-live="polite"></p>
 
-                    <article class="featured hud-card hud-card--glow reveal" data-categories="full web b2b">
+                    <article class="featured hud-card hud-card--glow reveal" data-categories="full web b2b" data-project="cashi"
+                        data-title="Cashi" data-media="left" tabindex="-1">
                         <div class="featured__media">
                             <span class="featured__badge"><svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-star"></use></svg><span data-i18n="proj_featured">Proyecto destacado</span></span>
                             <img src="/Img/proyectos/Finanzasdms.webp" alt="Vista previa del panel de Cashi" data-i18n-alt="proj_cashi_alt"
@@ -163,7 +164,7 @@
                                     <span data-i18n="proj_view">Ver proyecto</span>
                                     <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-arrow-up-right"></use></svg>
                                 </a>
-                                <a class="btn btn--secondary" href="https://github.com/silver442/finanzasdms-web" target="_blank" rel="noopener noreferrer">
+                                <a class="btn btn--secondary" href="https://github.com/silver442/finanzasdms-web" target="_blank" rel="noopener noreferrer" data-source="github">
                                     <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-github"></use></svg>
                                     <span data-i18n="proj_source">Código fuente</span>
                                 </a>
@@ -172,10 +173,10 @@
                     </article>
 
                     <ul class="projects-grid" id="container-projects">
-                        <li class="reveal" data-categories="full web">
+                        <li class="reveal" data-categories="full web" data-project="kingquinela" data-title="KingQuinela">
                             <article class="project-card hud-card">
                                 <div class="project-card__media">
-                                    <img src="/Img/proyectos/kingquinela.webp" alt="Logo de KingQuinela" width="840" height="672"
+                                    <img src="/Img/proyectos/kingquinela.webp" alt="Logo de KingQuinela" data-i18n-alt="proj_kingquinela_alt" width="840" height="672"
                                         loading="lazy" decoding="async">
                                     <a class="project-card__ext" href="https://kingquinelas.online" target="_blank" rel="noopener noreferrer"
                                         aria-label="Abrir KingQuinela" data-i18n-aria="proj_open_kingquinela">
@@ -183,8 +184,8 @@
                                     </a>
                                 </div>
                                 <div class="project-card__head">
-                                    <h2>KingQuinela</h2>
-                                    <button class="project-card__code" type="button" data-modal-open aria-label="Repositorio privado" data-i18n-aria="proj_private">
+                                    <h2><button type="button" class="project-card__swap"><span class="visually-hidden" data-i18n="proj_spotlight">Destacar: </span>KingQuinela</button></h2>
+                                    <button class="project-card__code" type="button" data-modal-open data-source="private" aria-label="Repositorio privado" data-i18n-aria="proj_private">
                                         <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-lock"></use></svg>
                                     </button>
                                 </div>
@@ -197,10 +198,10 @@
                             </article>
                         </li>
 
-                        <li class="reveal" data-categories="full web b2b">
+                        <li class="reveal" data-categories="full web b2b" data-project="silverwebs" data-title="Silverwebs">
                             <article class="project-card hud-card">
                                 <div class="project-card__media project-card__media--left">
-                                    <img src="/Img/proyectos/silverwebs.webp" alt="Vista previa del sitio de Silverwebs" width="840"
+                                    <img src="/Img/proyectos/silverwebs.webp" alt="Vista previa del sitio de Silverwebs" data-i18n-alt="proj_silverwebs_alt" width="840"
                                         height="436" loading="lazy" decoding="async">
                                     <a class="project-card__ext" href="https://silverwebs.dev/" target="_blank" rel="noopener noreferrer"
                                         aria-label="Abrir Silverwebs" data-i18n-aria="proj_open_silverwebs">
@@ -208,8 +209,8 @@
                                     </a>
                                 </div>
                                 <div class="project-card__head">
-                                    <h2>Silverwebs</h2>
-                                    <a class="project-card__code" href="https://github.com/silver442/silverwebs" target="_blank"
+                                    <h2><button type="button" class="project-card__swap"><span class="visually-hidden" data-i18n="proj_spotlight">Destacar: </span>Silverwebs</button></h2>
+                                    <a class="project-card__code" href="https://github.com/silver442/silverwebs" target="_blank" data-source="github"
                                         rel="noopener noreferrer" aria-label="Código de Silverwebs en GitHub" data-i18n-aria="proj_code_silverwebs">
                                         <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-github"></use></svg>
                                     </a>
@@ -223,10 +224,10 @@
                             </article>
                         </li>
 
-                        <li class="reveal" data-categories="full web ecommerce">
+                        <li class="reveal" data-categories="full web ecommerce" data-project="altralum" data-title="Altralum">
                             <article class="project-card hud-card">
                                 <div class="project-card__media project-card__media--left">
-                                    <img src="/Img/proyectos/Altralum.webp" alt="Vista previa del e-commerce de Altralum" width="840"
+                                    <img src="/Img/proyectos/Altralum.webp" alt="Vista previa del e-commerce de Altralum" data-i18n-alt="proj_altralum_alt" width="840"
                                         height="380" loading="lazy" decoding="async">
                                     <a class="project-card__ext" href="https://altralum.com/" target="_blank" rel="noopener noreferrer"
                                         aria-label="Abrir Altralum" data-i18n-aria="proj_open_altralum">
@@ -234,8 +235,8 @@
                                     </a>
                                 </div>
                                 <div class="project-card__head">
-                                    <h2>Altralum</h2>
-                                    <button class="project-card__code" type="button" data-modal-open aria-label="Repositorio privado" data-i18n-aria="proj_private">
+                                    <h2><button type="button" class="project-card__swap"><span class="visually-hidden" data-i18n="proj_spotlight">Destacar: </span>Altralum</button></h2>
+                                    <button class="project-card__code" type="button" data-modal-open data-source="private" aria-label="Repositorio privado" data-i18n-aria="proj_private">
                                         <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-lock"></use></svg>
                                     </button>
                                 </div>
@@ -248,10 +249,10 @@
                             </article>
                         </li>
 
-                        <li class="reveal" data-categories="web personal">
+                        <li class="reveal" data-categories="web personal" data-project="digitutos" data-title="DigiTutos">
                             <article class="project-card hud-card">
                                 <div class="project-card__media">
-                                    <img src="/Img/proyectos/digitutos.webp" alt="Vista previa de la página de DigiTutos" width="840"
+                                    <img src="/Img/proyectos/digitutos.webp" alt="Vista previa de la página de DigiTutos" data-i18n-alt="proj_digitutos_alt" width="840"
                                         height="473" loading="lazy" decoding="async">
                                     <a class="project-card__ext" href="https://digitutos.com" target="_blank" rel="noopener noreferrer"
                                         aria-label="Abrir DigiTutos" data-i18n-aria="proj_open_digitutos">
@@ -259,8 +260,8 @@
                                     </a>
                                 </div>
                                 <div class="project-card__head">
-                                    <h2>DigiTutos</h2>
-                                    <a class="project-card__code" href="https://www.youtube.com/@DigiTutos" target="_blank"
+                                    <h2><button type="button" class="project-card__swap"><span class="visually-hidden" data-i18n="proj_spotlight">Destacar: </span>DigiTutos</button></h2>
+                                    <a class="project-card__code" href="https://www.youtube.com/@DigiTutos" target="_blank" data-source="youtube"
                                         rel="noopener noreferrer" aria-label="Canal de YouTube de DigiTutos" data-i18n-aria="proj_channel_digitutos">
                                         <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-youtube"></use></svg>
                                     </a>
@@ -337,8 +338,8 @@
         </div>
     </div>
 
-    <script src="/js/translations.js?v=3.3"></script>
-    <script src="/js/main.js?v=3.3"></script>
+    <script src="/js/translations.js?v=3.4"></script>
+    <script src="/js/main.js?v=3.4"></script>
 </body>
 
 </html>

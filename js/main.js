@@ -125,34 +125,39 @@ document.addEventListener("DOMContentLoaded", () => {
             : '/docs/CV_Silvestre_SoftwareEngineer.pdf';
     }
 
-    function applyTexts(lang) {
-        document.querySelectorAll('[data-i18n]').forEach(el => {
+    // Translates the marked elements inside root (also used on markup rendered later)
+    function translateIn(root, lang) {
+        root.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.dataset.i18n;
             if (translations[lang][key] !== undefined) {
                 el.textContent = translations[lang][key];
             }
         });
 
-        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        root.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
             const key = el.dataset.i18nPlaceholder;
             if (translations[lang][key] !== undefined) {
                 el.placeholder = translations[lang][key];
             }
         });
 
-        document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        root.querySelectorAll('[data-i18n-aria]').forEach(el => {
             const key = el.dataset.i18nAria;
             if (translations[lang][key] !== undefined) {
                 el.setAttribute('aria-label', translations[lang][key]);
             }
         });
 
-        document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        root.querySelectorAll('[data-i18n-alt]').forEach(el => {
             const key = el.dataset.i18nAlt;
             if (translations[lang][key] !== undefined) {
                 el.alt = translations[lang][key];
             }
         });
+    }
+
+    function applyTexts(lang) {
+        translateIn(document, lang);
 
         document.querySelectorAll('#cv-download, #resume-link').forEach(link => {
             link.href = cvHref(lang);
@@ -296,23 +301,167 @@ document.addEventListener("DOMContentLoaded", () => {
         return filter === 'all' || el.dataset.categories.split(' ').includes(filter);
     }
 
+    let currentFilter = 'all';
+
+    function applyFilter(filter) {
+        filterables.forEach(el => {
+            el.hidden = !matchesFilter(el, filter);
+            // Items revealed by the filter may never have crossed the scroll observer
+            el.classList.add('is-visible');
+        });
+    }
+
     filterBtns.forEach(btn => {
         const filter = btn.dataset.filter;
         const count = filterables.filter(el => matchesFilter(el, filter)).length;
         btn.querySelector('.filter-btn__count').textContent = `(${count})`;
 
         btn.addEventListener('click', () => {
+            currentFilter = filter;
             filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-            filterables.forEach(el => {
-                el.hidden = !matchesFilter(el, filter);
-                // Items revealed by the filter may never have crossed the scroll observer
-                el.classList.add('is-visible');
-            });
+            applyFilter(filter);
             if (filterStatus) {
                 filterStatus.textContent = translations[currentLang].filter_status.replace('{n}', count);
             }
         });
     });
+
+    // Project spotlight: clicking a grid card swaps it with the featured project
+    const featured = document.querySelector('.featured[data-project]');
+    const projectsGrid = document.getElementById('container-projects');
+
+    const tagIcons = {
+        'React': 'devicon-react-original colored',
+        'Next.js': 'devicon-nextjs-plain',
+        'TypeScript': 'devicon-typescript-plain colored',
+        'NestJS': 'devicon-nestjs-original colored',
+        'PostgreSQL': 'devicon-postgresql-plain colored',
+        'Prisma': 'devicon-prisma-original',
+        'Docker': 'devicon-docker-plain colored',
+        'Supabase': 'devicon-supabase-plain colored',
+        'Tailwind': 'devicon-tailwindcss-original colored',
+        'HTML': 'devicon-html5-plain colored',
+        'CSS': 'devicon-css3-plain colored',
+    };
+    const sourceIcons = { github: 'icon-github', youtube: 'icon-youtube', private: 'icon-lock' };
+
+    const svgIcon = (name) => `<svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#${name}"></use></svg>`;
+
+    // Featured and grid cards share this shape, so either can be rendered as the other
+    function readProject(el, liveSelector) {
+        const img = el.querySelector('img');
+        const source = el.querySelector('[data-source]');
+        return {
+            id: el.dataset.project,
+            title: el.dataset.title,
+            categories: el.dataset.categories,
+            left: el.dataset.media === 'left' || !!el.querySelector('.project-card__media--left'),
+            img: { src: img.getAttribute('src'), width: img.getAttribute('width'), height: img.getAttribute('height'), altKey: img.dataset.i18nAlt },
+            descKey: el.querySelector('.featured__desc, .project-card__desc').dataset.i18n,
+            tags: [...el.querySelectorAll('.tag')].map(tag => tag.textContent.trim()),
+            live: el.querySelector(liveSelector).getAttribute('href'),
+            source: source.dataset.source,
+            sourceHref: source.getAttribute('href'),
+        };
+    }
+
+    function renderFeatured(p) {
+        Object.assign(featured.dataset, { project: p.id, title: p.title, categories: p.categories, media: p.left ? 'left' : 'center' });
+
+        const img = featured.querySelector('.featured__media img');
+        Object.assign(img, { src: p.img.src, width: p.img.width, height: p.img.height });
+        img.dataset.i18nAlt = p.img.altKey;
+
+        featured.querySelector('.featured__title').innerHTML = `<span class="hud-label__caret" aria-hidden="true">&gt;</span> ${p.title.toLowerCase()}`;
+        featured.querySelector('.featured__desc').dataset.i18n = p.descKey;
+        featured.querySelector('.tags').innerHTML = p.tags.map(tag =>
+            `<li class="tag">${tagIcons[tag] ? `<i class="${tagIcons[tag]}" aria-hidden="true"></i>` : ''}${tag}</li>`).join('');
+
+        const sourceBtn = p.source === 'private'
+            ? `<button class="btn btn--secondary" type="button" data-modal-open data-source="private">${svgIcon('icon-lock')}<span data-i18n="proj_source"></span></button>`
+            : `<a class="btn btn--secondary" href="${p.sourceHref}" target="_blank" rel="noopener noreferrer" data-source="${p.source}">
+                ${svgIcon(sourceIcons[p.source])}<span data-i18n="${p.source === 'youtube' ? 'proj_channel' : 'proj_source'}"></span></a>`;
+        featured.querySelector('.featured__btns').innerHTML = `
+            <a class="btn btn--primary" href="${p.live}" target="_blank" rel="noopener noreferrer">
+                ${svgIcon('icon-external')}<span data-i18n="proj_view"></span>${svgIcon('icon-arrow-up-right')}
+            </a>${sourceBtn}`;
+
+        translateIn(featured, currentLang);
+    }
+
+    function renderCard(li, p) {
+        Object.assign(li.dataset, { project: p.id, title: p.title, categories: p.categories });
+
+        const codeBtn = p.source === 'private'
+            ? `<button class="project-card__code" type="button" data-modal-open data-source="private" data-i18n-aria="proj_private">${svgIcon('icon-lock')}</button>`
+            : `<a class="project-card__code" href="${p.sourceHref}" target="_blank" rel="noopener noreferrer" data-source="${p.source}"
+                data-i18n-aria="${p.source === 'youtube' ? `proj_channel_${p.id}` : `proj_code_${p.id}`}">${svgIcon(sourceIcons[p.source])}</a>`;
+        li.innerHTML = `
+            <article class="project-card hud-card">
+                <div class="project-card__media${p.left ? ' project-card__media--left' : ''}">
+                    <img src="${p.img.src}" alt="" data-i18n-alt="${p.img.altKey}" width="${p.img.width}" height="${p.img.height}" decoding="async">
+                    <a class="project-card__ext" href="${p.live}" target="_blank" rel="noopener noreferrer" data-i18n-aria="proj_open_${p.id}">
+                        ${svgIcon('icon-external')}
+                    </a>
+                </div>
+                <div class="project-card__head">
+                    <h2><button type="button" class="project-card__swap"><span class="visually-hidden" data-i18n="proj_spotlight"></span>${p.title}</button></h2>
+                    ${codeBtn}
+                </div>
+                <p class="project-card__desc" data-i18n="${p.descKey}"></p>
+                <ul class="tags">${p.tags.map(tag => `<li class="tag">${tag}</li>`).join('')}</ul>
+            </article>`;
+
+        translateIn(li, currentLang);
+    }
+
+    let isSwapping = false;
+
+    async function swapProject(li, fromKeyboard) {
+        if (isSwapping) return;
+        isSwapping = true;
+
+        const incoming = readProject(li, '.project-card__ext');
+        const outgoing = readProject(featured, '.featured__btns .btn--primary');
+        const animate = !prefersReducedMotion;
+
+        featured.scrollIntoView({ behavior: animate ? 'smooth' : 'auto', block: 'nearest' });
+
+        if (animate) {
+            featured.classList.add('is-swapping');
+            li.classList.add('is-swapping');
+            // Fade out while the new image downloads, so it does not pop in afterwards
+            const preload = new Image();
+            preload.src = incoming.img.src;
+            await Promise.all([
+                new Promise(resolve => setTimeout(resolve, 200)),
+                preload.decode().catch(() => {}),
+            ]);
+        }
+
+        renderFeatured(incoming);
+        renderCard(li, outgoing);
+        applyFilter(currentFilter);
+
+        if (animate) {
+            li.offsetHeight; // commit the hidden state of the new card so it fades in
+            featured.classList.remove('is-swapping');
+            li.classList.remove('is-swapping');
+        }
+
+        // The pressed button was replaced; keep keyboard focus on the new featured project
+        if (fromKeyboard) featured.focus({ preventScroll: true });
+        isSwapping = false;
+    }
+
+    if (featured && projectsGrid) {
+        projectsGrid.addEventListener('click', (e) => {
+            const li = e.target.closest('li[data-project]');
+            // The external link and repo buttons keep their own action instead of swapping
+            if (!li || e.target.closest('a, button:not(.project-card__swap)')) return;
+            swapProject(li, e.detail === 0);
+        });
+    }
 
     // Mail links: the address is assembled here so it never appears in plain text in the HTML
     document.querySelectorAll('.js-mail').forEach(link => {
@@ -340,6 +489,41 @@ document.addEventListener("DOMContentLoaded", () => {
         revealItems.forEach(item => item.classList.add('is-visible'));
     }
 
+    // Metric count-up: numbers climb from 0 to their value (keeping "+" / "%") when they enter view
+    const counters = [...document.querySelectorAll('.metric-card__value')]
+        .map(el => ({ el, match: el.textContent.trim().match(/^(\d+)(.*)$/) }))
+        .filter(c => c.match);
+
+    function countUp({ el, match }) {
+        const target = Number(match[1]);
+        const suffix = match[2];
+        const duration = 1200;
+        const start = performance.now();
+
+        function frame(now) {
+            const t = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - t, 3); // ease-out cubic
+            el.textContent = `${Math.round(target * eased)}${suffix}`;
+            if (t < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+    }
+
+    if (counters.length && 'IntersectionObserver' in window && !prefersReducedMotion) {
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                countUp(counters.find(c => c.el === entry.target));
+                observer.unobserve(entry.target);
+            });
+        }, { threshold: 0.6 });
+
+        counters.forEach(c => {
+            c.el.textContent = `0${c.match[2]}`;
+            counterObserver.observe(c.el);
+        });
+    }
+
     // Footer year
     const yearEl = document.getElementById('year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -365,8 +549,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (modal) {
-        document.querySelectorAll('[data-modal-open]').forEach(btn => {
-            btn.addEventListener('click', openModal);
+        // Delegated: project cards re-render their private-repo buttons when swapped
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('[data-modal-open]')) openModal();
         });
         modal.querySelectorAll('[data-modal-close]').forEach(btn => {
             btn.addEventListener('click', closeModal);
