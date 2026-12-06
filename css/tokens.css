@@ -1,0 +1,55 @@
+/* --- DESIGN TOKENS: Futuristic Tech / Terminal HUD --- */
+:root {
+    /* Fondos y superficies */
+    --bg-main: #020B14;
+    --bg-secondary: #041220;
+    --bg-card: #071B2E;
+    --bg-card-gradient: linear-gradient(180deg, #071B2E 0%, #020B14 100%);
+    --bg-input: #0C2238;
+    --grid-line: #0C2940;
+    --border-secondary: #1B4263;
+
+    /* Acentos y estado */
+    --accent-cyan: #00E5FF;
+    --accent-cyan-sec: #00B4D8;
+    --accent-blue: #0055FF;
+    --accent-glow: #38BDF8;
+    --terminal-green: #00FFAB;
+    --syntax-violet: #A78BFA;
+    --status-warning: #FBBF24;
+    --status-error: #FF5F57;
+    --gradient-primary: linear-gradient(90deg, #00E5FF 0%, #0055FF 100%);
+
+    /* Textos */
+    --text-primary: #F1F5F9;
+    --text-secondary: #B8D4E8;
+    --text-muted: #7C98B3;
+    --text-white: #FFFFFF;
+
+    /* Tipografías */
+    --font-display: 'JetBrains Mono', ui-monospace, monospace;
+    --font-term: 'Fira Code', ui-monospace, monospace;
+    --font-body: 'Inter', system-ui, sans-serif;
+
+    /* Escala (html usa 62.5%: 1rem = 10px) */
+    --text-xs: 1.2rem;
+    --text-sm: 1.4rem;
+    --text-md: 1.6rem;
+    --text-lg: 1.8rem;
+    --text-xl: 2.4rem;
+    --text-2xl: 3.2rem;
+    --text-3xl: clamp(3.6rem, 4.8vw, 6.4rem);
+
+    /* Biseles y brillos */
+    --cut-sm: 8px;
+    --cut-md: 14px;
+    --cut-lg: 22px;
+    --glow-cyan: 0 0 6px rgb(0 229 255 / 0.35);
+    --glow-blue: 0 0 18px rgb(0 85 255 / 0.55);
+
+    /* Layout */
+    --container: 1440px;
+    --gutter: clamp(16px, 4vw, 64px);
+    --nav-h: 72px;
+    --transition: 0.25s ease;
+}
