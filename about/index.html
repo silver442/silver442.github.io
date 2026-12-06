@@ -32,10 +32,10 @@
         href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/devicon.min.css">
-    <link rel="stylesheet" href="/css/tokens.css?v=3.4">
-    <link rel="stylesheet" href="/css/base.css?v=3.4">
-    <link rel="stylesheet" href="/css/hud.css?v=3.4">
-    <link rel="stylesheet" href="/css/sections.css?v=3.4">
+    <link rel="stylesheet" href="/css/tokens.css?v=3.10">
+    <link rel="stylesheet" href="/css/base.css?v=3.10">
+    <link rel="stylesheet" href="/css/hud.css?v=3.10">
+    <link rel="stylesheet" href="/css/sections.css?v=3.10">
 </head>
 
 <body>
@@ -43,7 +43,7 @@
 
     <!-- Navbar -->
     <header class="navbar">
-        <nav class="navbar__inner hud-card" aria-label="Principal">
+        <nav class="navbar__inner hud-card" aria-label="Principal" data-i18n-aria="nav_label">
             <a class="navbar__logo" href="/" aria-label="&lt;SH /&gt; Inicio" data-i18n-aria="nav_home">&lt;SH /&gt;</a>
             <span class="navbar__divider" aria-hidden="true"></span>
             <span class="navbar__progress" aria-hidden="true"></span>
@@ -90,7 +90,7 @@
             <div class="about__grid">
                 <div class="about__intro">
                     <p class="hud-label section__kicker"><span class="hud-label__caret" aria-hidden="true">&gt;</span> about_me --info</p>
-                    <h1 class="section__title hud-title" id="about-title"><span data-i18n="about_title">Sobre mí</span> <span class="cursor" aria-hidden="true">_</span></h1>
+                    <h1 class="section__title hud-title" id="about-title" data-typewriter><span data-i18n="about_title">Sobre mí</span> <span class="cursor" aria-hidden="true">_</span></h1>
                     <div class="about__portrait hud-card hud-card--glow hud-frame--octagon reveal">
                         <img src="/Img/Logo2.webp" alt="Ilustración de Silvestre programando en su escritorio"
                             data-i18n-alt="about_portrait_alt" width="700" height="700" loading="lazy" decoding="async">
@@ -164,14 +164,26 @@
                     <span class="tech-bar__cmd">technologies_i_work_with</span>
                     <span class="hud-slashes" aria-hidden="true">/////</span>
                 </p>
-                <ul class="tech-bar__list">
-                    <li class="tech-chip"><i class="devicon-react-original colored" aria-hidden="true"></i>React</li>
-                    <li class="tech-chip"><i class="devicon-nextjs-plain" aria-hidden="true"></i>Next.js</li>
-                    <li class="tech-chip"><i class="devicon-typescript-plain colored" aria-hidden="true"></i>TypeScript</li>
-                    <li class="tech-chip"><i class="devicon-nestjs-original colored" aria-hidden="true"></i>NestJS</li>
-                    <li class="tech-chip"><i class="devicon-postgresql-plain colored" aria-hidden="true"></i>PostgreSQL</li>
-                    <li class="tech-chip"><i class="devicon-docker-plain colored" aria-hidden="true"></i>Docker</li>
-                </ul>
+                <!-- Cinta en bucle: main.js duplica la lista para que el desplazamiento no tenga cortes -->
+                <div class="tech-marquee">
+                    <ul class="tech-bar__list tech-marquee__track">
+                        <li class="tech-chip"><i class="devicon-react-original colored" aria-hidden="true"></i>React</li>
+                        <li class="tech-chip"><i class="devicon-nextjs-plain" aria-hidden="true"></i>Next.js</li>
+                        <li class="tech-chip"><i class="devicon-typescript-plain colored" aria-hidden="true"></i>TypeScript</li>
+                        <li class="tech-chip"><i class="devicon-javascript-plain colored" aria-hidden="true"></i>JavaScript</li>
+                        <li class="tech-chip"><i class="devicon-html5-plain colored" aria-hidden="true"></i>HTML</li>
+                        <li class="tech-chip"><i class="devicon-css3-plain colored" aria-hidden="true"></i>CSS</li>
+                        <li class="tech-chip"><i class="devicon-nestjs-original colored" aria-hidden="true"></i>NestJS</li>
+                        <li class="tech-chip"><i class="devicon-postgresql-plain colored" aria-hidden="true"></i>PostgreSQL</li>
+                        <li class="tech-chip"><svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-database"></use></svg>SQL</li>
+                        <li class="tech-chip"><i class="devicon-docker-plain colored" aria-hidden="true"></i>Docker</li>
+                        <li class="tech-chip"><i class="devicon-git-plain colored" aria-hidden="true"></i>Git</li>
+                        <li class="tech-chip"><svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-github"></use></svg>GitHub</li>
+                        <li class="tech-chip"><i class="devicon-python-plain colored" aria-hidden="true"></i>Python</li>
+                        <li class="tech-chip"><i class="devicon-java-plain colored" aria-hidden="true"></i>Java</li>
+                        <li class="tech-chip"><i class="devicon-figma-plain colored" aria-hidden="true"></i>Figma</li>
+                    </ul>
+                </div>
             </div>
         </section>
 
@@ -189,27 +201,27 @@
                     </button>
                     <div id="container-certificate">
                         <div class="certificado">
-                            <img src="/Img/Certificados/Certificado_platzi_git.webp" alt="Certificado de Git (Platzi)"
+                            <img src="/Img/Certificados/Certificado_platzi_git.webp" alt="Certificado de Git (Platzi)" data-i18n-alt="cert_git_alt"
                                 width="640" height="493" loading="lazy" decoding="async">
                         </div>
                         <div class="certificado">
-                            <img src="/Img/Certificados/Certificado_platzi_frontend.webp" alt="Certificado de Frontend (Platzi)"
+                            <img src="/Img/Certificados/Certificado_platzi_frontend.webp" alt="Certificado de Frontend (Platzi)" data-i18n-alt="cert_frontend_alt"
                                 width="640" height="493" loading="lazy" decoding="async">
                         </div>
                         <div class="certificado">
-                            <img src="/Img/Certificados/Certificado_google_web.webp" alt="Certificado de desarrollo web (Google)"
+                            <img src="/Img/Certificados/Certificado_google_web.webp" alt="Certificado de desarrollo web (Google)" data-i18n-alt="cert_google_alt"
                                 width="640" height="450" loading="lazy" decoding="async">
                         </div>
                         <div class="certificado">
-                            <img src="/Img/Certificados/HackathonArka.webp" alt="Certificado del Hackathon Arka" width="640"
+                            <img src="/Img/Certificados/HackathonArka.webp" alt="Certificado del Hackathon Arka" data-i18n-alt="cert_arka_alt" width="640"
                                 height="452" loading="lazy" decoding="async">
                         </div>
                         <div class="certificado">
-                            <img src="/Img/Certificados/DataRebels.webp" alt="Certificado de DataRebels" width="640" height="361"
+                            <img src="/Img/Certificados/DataRebels.webp" alt="Certificado de DataRebels" data-i18n-alt="cert_datarebels_alt" width="640" height="361"
                                 loading="lazy" decoding="async">
                         </div>
                         <div class="certificado">
-                            <img src="/Img/Certificados/Scrum.webp" alt="Certificado de Scrum" width="640" height="493"
+                            <img src="/Img/Certificados/Scrum.webp" alt="Certificado de Scrum" data-i18n-alt="cert_scrum_alt" width="640" height="493"
                                 loading="lazy" decoding="async">
                         </div>
                     </div>
@@ -265,8 +277,8 @@
         </div>
     </footer>
 
-    <script src="/js/translations.js?v=3.4"></script>
-    <script src="/js/main.js?v=3.4"></script>
+    <script src="/js/translations.js?v=3.10"></script>
+    <script src="/js/main.js?v=3.10"></script>
 </body>
 
 </html>

@@ -32,10 +32,10 @@
         href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/devicon.min.css">
-    <link rel="stylesheet" href="/css/tokens.css?v=3.4">
-    <link rel="stylesheet" href="/css/base.css?v=3.4">
-    <link rel="stylesheet" href="/css/hud.css?v=3.4">
-    <link rel="stylesheet" href="/css/sections.css?v=3.4">
+    <link rel="stylesheet" href="/css/tokens.css?v=3.10">
+    <link rel="stylesheet" href="/css/base.css?v=3.10">
+    <link rel="stylesheet" href="/css/hud.css?v=3.10">
+    <link rel="stylesheet" href="/css/sections.css?v=3.10">
 </head>
 
 <body>
@@ -43,7 +43,7 @@
 
     <!-- Navbar -->
     <header class="navbar">
-        <nav class="navbar__inner hud-card" aria-label="Principal">
+        <nav class="navbar__inner hud-card" aria-label="Principal" data-i18n-aria="nav_label">
             <a class="navbar__logo" href="/" aria-label="&lt;SH /&gt; Inicio" data-i18n-aria="nav_home">&lt;SH /&gt;</a>
             <span class="navbar__divider" aria-hidden="true"></span>
             <span class="navbar__progress" aria-hidden="true"></span>
@@ -90,7 +90,7 @@
             <div class="section__head section__head--split">
                 <div>
                     <p class="hud-label section__kicker"><span class="hud-label__caret" aria-hidden="true">&gt;</span> experience.log</p>
-                    <h1 class="section__title hud-title" id="exp-title"><span data-i18n="exp_title">Experiencia laboral</span> <span class="cursor" aria-hidden="true">_</span></h1>
+                    <h1 class="section__title hud-title" id="exp-title" data-typewriter><span data-i18n="exp_title">Experiencia laboral</span> <span class="cursor" aria-hidden="true">_</span></h1>
                     <p class="section__intro" data-i18n="exp_intro">Mi trayectoria profesional construyendo productos reales,
                         resolviendo problemas y creando valor con tecnología.</p>
                 </div>
@@ -122,7 +122,7 @@
                             <div class="tl-node"><span class="tl-date tl-date--now" data-i18n="exp_now">Actualidad</span><span class="tl-dot" aria-hidden="true"></span></div>
                             <article class="tl-card hud-card hud-card--sm">
                                 <div class="tl-card__logo tl-card__logo--dark">
-                                    <img src="/Img/logo_silverwebs.webp" width="45" height="45" loading="lazy" alt="Logo de Silverwebs">
+                                    <img src="/Img/logo_silverwebs.webp" width="45" height="45" loading="lazy" alt="Logo de Silverwebs" data-i18n-alt="logo_silverwebs_alt">
                                 </div>
                                 <div class="tl-card__body">
                                     <header class="tl-card__head">
@@ -152,7 +152,7 @@
                             <div class="tl-node"><span class="tl-date">2025 - 2026</span><span class="tl-dot" aria-hidden="true"></span></div>
                             <article class="tl-card hud-card hud-card--sm">
                                 <div class="tl-card__logo">
-                                    <img src="/Img/logo_bainub.webp" width="96" height="96" loading="lazy" alt="Logo de BAINUB">
+                                    <img src="/Img/logo_bainub.webp" width="96" height="96" loading="lazy" alt="Logo de BAINUB" data-i18n-alt="logo_bainub_alt">
                                 </div>
                                 <div class="tl-card__body">
                                     <header class="tl-card__head">
@@ -181,7 +181,7 @@
                             <div class="tl-node"><span class="tl-date">2023</span><span class="tl-dot" aria-hidden="true"></span></div>
                             <article class="tl-card hud-card hud-card--sm">
                                 <div class="tl-card__logo">
-                                    <img src="/Img/logo_esoftware.webp" width="96" height="96" loading="lazy" alt="Logo de E-Software">
+                                    <img src="/Img/logo_esoftware.webp" width="96" height="96" loading="lazy" alt="Logo de E-Software" data-i18n-alt="logo_esoftware_alt">
                                 </div>
                                 <div class="tl-card__body">
                                     <header class="tl-card__head">
@@ -254,8 +254,8 @@
         </div>
     </footer>
 
-    <script src="/js/translations.js?v=3.4"></script>
-    <script src="/js/main.js?v=3.4"></script>
+    <script src="/js/translations.js?v=3.10"></script>
+    <script src="/js/main.js?v=3.10"></script>
 </body>
 
 </html>

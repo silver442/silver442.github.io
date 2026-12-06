@@ -154,6 +154,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 el.alt = translations[lang][key];
             }
         });
+
+        root.querySelectorAll('[data-i18n-title]').forEach(el => {
+            const key = el.dataset.i18nTitle;
+            if (translations[lang][key] !== undefined) {
+                el.title = translations[lang][key];
+            }
+        });
     }
 
     function applyTexts(lang) {
@@ -198,6 +205,124 @@ document.addEventListener("DOMContentLoaded", () => {
     applyLanguage(currentLang, false);
     updateSwitch(currentLang);
 
+    // Typewriter: splits the text of [data-typewriter] into hidden characters and reveals them
+    // one by one. Runs after the initial translation so it types the current language.
+    // Keystroke sound made with Web Audio (no audio file). Browsers keep audio muted until the
+    // visitor interacts with the site, so it starts on the first click/key if typing is still going.
+    function createKeySound() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+
+        const ctx = new AudioCtx();
+        // Short burst of noise that decays fast, reused for every keystroke
+        const buffer = ctx.createBuffer(1, Math.round(ctx.sampleRate * 0.03), ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < data.length; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 4);
+        }
+
+        const unlockEvents = ['pointerdown', 'keydown', 'touchstart'];
+        const unlock = () => ctx.resume();
+        ctx.resume().catch(() => {});
+        unlockEvents.forEach(ev => document.addEventListener(ev, unlock, { passive: true }));
+
+        let lastKeyAt = 0;
+        return {
+            key() {
+                if (ctx.state !== 'running') return;
+                const now = ctx.currentTime;
+                // The code window types faster than a real keyboard: cap at ~28 clicks per second
+                if (now - lastKeyAt < 0.035) return;
+                lastKeyAt = now;
+
+                const source = ctx.createBufferSource();
+                source.buffer = buffer;
+                source.playbackRate.value = 0.8 + Math.random() * 0.5;
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.value = 1800 + Math.random() * 1400;
+                filter.Q.value = 1.2;
+                const gain = ctx.createGain();
+                gain.gain.value = 0.25;
+                source.connect(filter).connect(gain).connect(ctx.destination);
+                source.start(now);
+            },
+            stop() {
+                unlockEvents.forEach(ev => document.removeEventListener(ev, unlock));
+                // Let the last click ring out before releasing the audio device
+                setTimeout(() => ctx.close(), 200);
+            },
+        };
+    }
+
+    // Set when the visitor switches language: the typed text is replaced, so typing ends at once
+    let stopTyping = false;
+
+    function typewrite(container, { speed, startDelay, onKey, onDone }) {
+        const textNodes = [];
+        const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+            const node = walker.currentNode;
+            // Indentation between blocks and the decorative cursor are not typed
+            if (node.parentElement.closest('.cursor')) continue;
+            if (!node.textContent.trim() && node.parentElement === container) continue;
+            textNodes.push(node);
+        }
+
+        const chars = [];
+        textNodes.forEach(node => {
+            const fragment = document.createDocumentFragment();
+            [...node.textContent].forEach(ch => {
+                const span = document.createElement('span');
+                span.className = 'tw-char';
+                span.textContent = ch;
+                fragment.appendChild(span);
+                chars.push(span);
+            });
+            node.replaceWith(fragment);
+        });
+        container.classList.add('is-typing');
+
+        let i = 0;
+        let prev = null;
+        function step() {
+            // A language change replaces the text mid-typing: stop and show it as is
+            if (stopTyping || i >= chars.length) {
+                if (prev) prev.classList.remove('is-caret');
+                container.classList.add('is-done');
+                onDone?.();
+                return;
+            }
+            const ch = chars[i++];
+            if (prev) prev.classList.remove('is-caret');
+            ch.classList.add('is-shown', 'is-caret');
+            ch.closest('.ln')?.classList.add('is-started');
+            prev = ch;
+            const isSpace = !ch.textContent.trim();
+            if (!isSpace) onKey?.();
+            // Spaces go by faster, like a real typist
+            setTimeout(step, isSpace ? speed / 3 : speed);
+        }
+        setTimeout(step, startDelay);
+    }
+
+    // Page titles type at a reading pace; the code window types fast like a pasted snippet
+    const typeTargets = prefersReducedMotion ? [] : [...document.querySelectorAll('[data-typewriter]')].map(el => [
+        el,
+        el.classList.contains('code-window__body') ? { speed: 14, startDelay: 600 } : { speed: 70, startDelay: 300 },
+    ]);
+
+    if (typeTargets.length) {
+        // The sound lives only while something is being typed
+        const keySound = createKeySound();
+        let pending = typeTargets.length;
+        typeTargets.forEach(([el, options]) => typewrite(el, {
+            ...options,
+            onKey: () => keySound?.key(),
+            onDone: () => { if (--pending === 0) keySound?.stop(); },
+        }));
+    }
+
     if (langBtn && langList) {
         langBtn.addEventListener('click', () => setLangMenu(langList.hidden, true));
 
@@ -207,6 +332,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 langBtn.focus();
                 if (opt.dataset.lang === currentLang) return;
                 currentLang = opt.dataset.lang;
+                stopTyping = true;
                 applyLanguage(currentLang);
                 updateSwitch(currentLang);
             });
@@ -524,52 +650,59 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Tech marquee: a hidden copy of the chips follows the originals so the loop has no gap
+    document.querySelectorAll('.tech-marquee').forEach(marquee => {
+        if (prefersReducedMotion) return;
+        const track = marquee.querySelector('.tech-marquee__track');
+        [...track.children].forEach(chip => {
+            const copy = chip.cloneNode(true);
+            copy.setAttribute('aria-hidden', 'true');
+            track.appendChild(copy);
+        });
+        marquee.classList.add('is-running');
+    });
+
     // Footer year
     const yearEl = document.getElementById('year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-    // Private repo modal
-    const modal = document.getElementById('custom-modal');
-    let lastFocused = null;
+    // Modals: close button, backdrop click, Escape and a focus trap
+    function setupModal(modal) {
+        let lastFocused = null;
 
-    function getModalFocusables() {
-        return modal.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])');
-    }
+        function getFocusables() {
+            return modal.querySelectorAll('button, [href], input, iframe, [tabindex]:not([tabindex="-1"])');
+        }
 
-    function openModal() {
-        lastFocused = document.activeElement;
-        modal.classList.add('active');
-        const focusables = getModalFocusables();
-        focusables[focusables.length - 1].focus();
-    }
+        function open() {
+            lastFocused = document.activeElement;
+            modal.classList.add('active');
+            const focusables = getFocusables();
+            (modal.querySelector('[data-autofocus]') || focusables[focusables.length - 1]).focus();
+        }
 
-    function closeModal() {
-        modal.classList.remove('active');
-        if (lastFocused) lastFocused.focus();
-    }
+        function close() {
+            modal.classList.remove('active');
+            if (lastFocused) lastFocused.focus();
+        }
 
-    if (modal) {
-        // Delegated: project cards re-render their private-repo buttons when swapped
-        document.addEventListener('click', (e) => {
-            if (e.target.closest('[data-modal-open]')) openModal();
-        });
         modal.querySelectorAll('[data-modal-close]').forEach(btn => {
-            btn.addEventListener('click', closeModal);
+            btn.addEventListener('click', close);
         });
         modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeModal();
+            if (e.target === modal) close();
         });
 
         document.addEventListener('keydown', (e) => {
             if (!modal.classList.contains('active')) return;
 
             if (e.key === 'Escape') {
-                closeModal();
+                close();
                 return;
             }
 
             if (e.key === 'Tab') {
-                const focusables = getModalFocusables();
+                const focusables = getFocusables();
                 const first = focusables[0];
                 const last = focusables[focusables.length - 1];
                 if (e.shiftKey && document.activeElement === first) {
@@ -580,6 +713,37 @@ document.addEventListener("DOMContentLoaded", () => {
                     first.focus();
                 }
             }
+        });
+
+        return { open };
+    }
+
+    // Private repo modal
+    const repoModalEl = document.getElementById('custom-modal');
+    if (repoModalEl) {
+        const repoModal = setupModal(repoModalEl);
+        // Delegated: project cards re-render their private-repo buttons when swapped
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('[data-modal-open]')) repoModal.open();
+        });
+    }
+
+    // CV preview: "Download CV" shows the PDF first, with the download inside the modal.
+    // Browsers without a built-in PDF viewer (e.g. Chrome on Android) keep the direct download.
+    const cvModalEl = document.getElementById('cv-modal');
+    const cvDownload = document.getElementById('cv-download');
+    if (cvModalEl && cvDownload && navigator.pdfViewerEnabled) {
+        const cvModal = setupModal(cvModalEl);
+        const cvFrame = cvModalEl.querySelector('.cv-viewer__frame');
+
+        cvDownload.addEventListener('click', (e) => {
+            e.preventDefault();
+            const href = cvHref(currentLang);
+            cvModalEl.querySelectorAll('[data-cv-link]').forEach(link => { link.href = href; });
+            // Loaded on first open (and again only if the language changed)
+            const src = `${href}#view=FitH&navpanes=0`;
+            if (cvFrame.getAttribute('src') !== src) cvFrame.src = src;
+            cvModal.open();
         });
     }
 });

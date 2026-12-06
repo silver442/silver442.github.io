@@ -50,10 +50,10 @@
         href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/devicon.min.css">
-    <link rel="stylesheet" href="/css/tokens.css?v=3.4">
-    <link rel="stylesheet" href="/css/base.css?v=3.4">
-    <link rel="stylesheet" href="/css/hud.css?v=3.4">
-    <link rel="stylesheet" href="/css/sections.css?v=3.4">
+    <link rel="stylesheet" href="/css/tokens.css?v=3.10">
+    <link rel="stylesheet" href="/css/base.css?v=3.10">
+    <link rel="stylesheet" href="/css/hud.css?v=3.10">
+    <link rel="stylesheet" href="/css/sections.css?v=3.10">
 </head>
 
 <body>
@@ -61,7 +61,7 @@
 
     <!-- Navbar -->
     <header class="navbar">
-        <nav class="navbar__inner hud-card" aria-label="Principal">
+        <nav class="navbar__inner hud-card" aria-label="Principal" data-i18n-aria="nav_label">
             <a class="navbar__logo" href="/" aria-label="&lt;SH /&gt; Inicio" data-i18n-aria="nav_home">&lt;SH /&gt;</a>
             <span class="navbar__divider" aria-hidden="true"></span>
             <span class="navbar__progress" aria-hidden="true"></span>
@@ -108,7 +108,7 @@
         <div class="hero__grid">
             <div class="hero__text">
                 <p class="hero__greeting" data-i18n="hero_greeting">Hola, soy Silvestre Hernández.</p>
-                <h1 class="hero__title hud-title" id="hero-title">
+                <h1 class="hero__title hud-title" id="hero-title" data-typewriter>
                     <span data-i18n="hero_title_1">Desarrollador</span>
                     <span><span class="accent" data-i18n="hero_title_2">Full-Stack.</span><span class="cursor" aria-hidden="true">_</span></span>
                 </h1>
@@ -116,7 +116,7 @@
                     intuitivas hasta APIs y bases de datos robustas.</p>
                 <p class="hero__location">
                     <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-crosshair"></use></svg>
-                    <span data-i18n="hero_location">Monterrey, México · Disponible para trabajo remoto</span>
+                    <span data-i18n="hero_location">Monterrey, México · Disponible para trabajar</span>
                 </p>
                 <div class="hero__btns">
                     <a href="/projects/" class="btn btn--primary">
@@ -125,8 +125,8 @@
                         <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-arrow-right"></use></svg>
                     </a>
                     <a href="/docs/CV_Silvestre_DesarrolladorSoftware.pdf" download id="cv-download" class="btn btn--secondary">
-                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-download"></use></svg>
-                        <span data-i18n="hero_cv">Descargar CV</span>
+                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-eye"></use></svg>
+                        <span data-i18n="hero_cv_view">Ver CV</span>
                     </a>
                 </div>
             </div>
@@ -146,16 +146,16 @@
                         </span>
                         <span class="code-window__plus">+</span>
                     </div>
-                    <div class="code-window__body" role="img" tabindex="0" data-i18n-aria="code_label"
-                        aria-label="Perfil en código: Silvestre Hernández, desarrollador Full-Stack en Monterrey, disponible para trabajo remoto.">
+                    <div class="code-window__body" role="img" tabindex="0" data-i18n-aria="code_label" data-typewriter
+                        aria-label="Perfil en código: Silvestre Hernández Hernández, desarrollador Full-Stack en Monterrey, disponible para trabajo remoto, híbrido o presencial.">
                         <span class="ln"><span class="tok-kw">const</span> <span class="tok-var">developer</span> = <span class="tok-brace">{</span></span>
-                        <span class="ln">  <span class="tok-prop">name</span>: <span class="tok-str">'Silvestre Hernández'</span>,</span>
-                        <span class="ln">  <span class="tok-prop">role</span>: <span class="tok-str">'Full-Stack Developer'</span>,</span>
+                        <span class="ln">  <span class="tok-prop" data-i18n="code_name">nombre</span>: <span class="tok-str">'Silvestre Hernández Hernández'</span>,</span>
+                        <span class="ln">  <span class="tok-prop" data-i18n="code_role">rol</span>: <span class="tok-str" data-i18n="code_role_value">'Desarrollador Full-Stack'</span>,</span>
                         <span class="ln">  <span class="tok-prop">stack</span>: [<span class="tok-str">'React'</span>, <span class="tok-str">'Next.js'</span>, <span class="tok-str">'TypeScript'</span>,</span>
                         <span class="ln">    <span class="tok-str">'NestJS'</span>, <span class="tok-str">'PostgreSQL'</span>, <span class="tok-str">'Docker'</span>],</span>
-                        <span class="ln">  <span class="tok-prop">location</span>: <span class="tok-str">'Monterrey, Mexico'</span>,</span>
-                        <span class="ln">  <span class="tok-prop">available</span>: <span class="tok-bool">true</span>,</span>
-                        <span class="ln">  <span class="tok-prop">openTo</span>: <span class="tok-str">'Remote work'</span>,</span>
+                        <span class="ln">  <span class="tok-prop" data-i18n="code_location">ubicacion</span>: <span class="tok-str" data-i18n="code_location_value">'Monterrey, México'</span>,</span>
+                        <span class="ln">  <span class="tok-prop" data-i18n="code_available">disponible</span>: <span class="tok-bool">true</span>,</span>
+                        <span class="ln">  <span class="tok-prop" data-i18n="code_open_to">modalidad</span>: [<span class="tok-str" data-i18n="code_remote">'Remoto'</span>, <span class="tok-str" data-i18n="code_hybrid">'Híbrido'</span>, <span class="tok-str" data-i18n="code_onsite">'Presencial'</span>],</span>
                         <span class="ln"><span class="tok-brace">}</span>;</span>
                     </div>
                 </div>
@@ -249,8 +249,32 @@
         </div>
     </footer>
 
-    <script src="/js/translations.js?v=3.4"></script>
-    <script src="/js/main.js?v=3.4"></script>
+    <!-- Modal visor del CV -->
+    <div id="cv-modal" class="modal-overlay">
+        <div class="modal-content cv-viewer hud-card hud-card--glow" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
+            <div class="cv-viewer__bar">
+                <p class="hud-label" id="cv-modal-title"><span class="hud-label__caret" aria-hidden="true">&gt;</span> curriculum.pdf</p>
+                <div class="cv-viewer__actions">
+                    <a class="btn btn--secondary btn--sm" href="/docs/CV_Silvestre_DesarrolladorSoftware.pdf" target="_blank"
+                        rel="noopener noreferrer" data-cv-link>
+                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-external"></use></svg>
+                        <span data-i18n="cv_open_tab">Abrir en pestaña nueva</span>
+                    </a>
+                    <a class="btn btn--primary btn--sm" href="/docs/CV_Silvestre_DesarrolladorSoftware.pdf" download data-cv-link data-autofocus>
+                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-download"></use></svg>
+                        <span data-i18n="hero_cv">Descargar CV</span>
+                    </a>
+                    <button type="button" class="cv-viewer__close" data-modal-close aria-label="Cerrar" data-i18n-aria="modal_close">
+                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-x"></use></svg>
+                    </button>
+                </div>
+            </div>
+            <iframe class="cv-viewer__frame" title="Vista previa del CV" data-i18n-title="cv_frame_title"></iframe>
+        </div>
+    </div>
+
+    <script src="/js/translations.js?v=3.10"></script>
+    <script src="/js/main.js?v=3.10"></script>
 </body>
 
 </html>

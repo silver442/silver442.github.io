@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Página no encontrada | Silvestre Hernández</title>
+    <title data-i18n="title_404">Página no encontrada | Silvestre Hernández</title>
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#020B14">
     <link rel="icon" href="/Img/Logo.ico">
@@ -12,9 +12,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="/css/tokens.css?v=3.4">
-    <link rel="stylesheet" href="/css/base.css?v=3.4">
-    <link rel="stylesheet" href="/css/hud.css?v=3.4">
+    <link rel="stylesheet" href="/css/tokens.css?v=3.10">
+    <link rel="stylesheet" href="/css/base.css?v=3.10">
+    <link rel="stylesheet" href="/css/hud.css?v=3.10">
     <style>
         .not-found {
             min-height: 100vh;
@@ -59,11 +59,14 @@
         <div class="not-found__card hud-card hud-card--glow">
             <p class="hud-label"><span class="hud-label__caret" aria-hidden="true">&gt;</span> GET $page — not_found <span class="hud-slashes" aria-hidden="true">////</span></p>
             <span class="not-found__code accent">404<span class="cursor" aria-hidden="true">_</span></span>
-            <h1>Página no encontrada</h1>
-            <p>La página que buscas no existe o cambió de lugar. / The page you're looking for doesn't exist.</p>
-            <a href="/" class="btn btn--primary">Volver al inicio</a>
+            <h1 data-i18n="nf_title">Página no encontrada</h1>
+            <p data-i18n="nf_desc">La página que buscas no existe o cambió de lugar.</p>
+            <a href="/" class="btn btn--primary" data-i18n="nf_back">Volver al inicio</a>
         </div>
     </main>
+
+    <script src="/js/translations.js?v=3.10"></script>
+    <script src="/js/main.js?v=3.10"></script>
 </body>
 
 </html>

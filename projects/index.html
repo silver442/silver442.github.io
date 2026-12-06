@@ -32,10 +32,10 @@
         href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/devicon.min.css">
-    <link rel="stylesheet" href="/css/tokens.css?v=3.4">
-    <link rel="stylesheet" href="/css/base.css?v=3.4">
-    <link rel="stylesheet" href="/css/hud.css?v=3.4">
-    <link rel="stylesheet" href="/css/sections.css?v=3.4">
+    <link rel="stylesheet" href="/css/tokens.css?v=3.10">
+    <link rel="stylesheet" href="/css/base.css?v=3.10">
+    <link rel="stylesheet" href="/css/hud.css?v=3.10">
+    <link rel="stylesheet" href="/css/sections.css?v=3.10">
 </head>
 
 <body>
@@ -43,7 +43,7 @@
 
     <!-- Navbar -->
     <header class="navbar">
-        <nav class="navbar__inner hud-card" aria-label="Principal">
+        <nav class="navbar__inner hud-card" aria-label="Principal" data-i18n-aria="nav_label">
             <a class="navbar__logo" href="/" aria-label="&lt;SH /&gt; Inicio" data-i18n-aria="nav_home">&lt;SH /&gt;</a>
             <span class="navbar__divider" aria-hidden="true"></span>
             <span class="navbar__progress" aria-hidden="true"></span>
@@ -90,7 +90,7 @@
             <div class="section__head section__head--split">
                 <div>
                     <p class="hud-label section__kicker"><span class="hud-label__caret" aria-hidden="true">&gt;</span> projects.exe</p>
-                    <h1 class="section__title hud-title" id="projects-title"><span data-i18n="projects_title">Mis proyectos</span> <span class="cursor" aria-hidden="true">_</span></h1>
+                    <h1 class="section__title hud-title" id="projects-title" data-typewriter><span data-i18n="projects_title">Mis proyectos</span> <span class="cursor" aria-hidden="true">_</span></h1>
                     <p class="section__intro" data-i18n="projects_intro">Una selección de proyectos donde convertí ideas en
                         productos reales y funcionales.</p>
                 </div>
@@ -143,8 +143,8 @@
                         data-title="Cashi" data-media="left" tabindex="-1">
                         <div class="featured__media">
                             <span class="featured__badge"><svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-star"></use></svg><span data-i18n="proj_featured">Proyecto destacado</span></span>
-                            <img src="/Img/proyectos/Finanzasdms.webp" alt="Vista previa del panel de Cashi" data-i18n-alt="proj_cashi_alt"
-                                width="840" height="404" loading="lazy" decoding="async">
+                            <img src="/Img/proyectos/Cashi.webp" alt="Vista previa del panel de Cashi" data-i18n-alt="proj_cashi_alt"
+                                width="1600" height="844" loading="lazy" decoding="async">
                         </div>
                         <div class="featured__body">
                             <span class="hud-slashes featured__slashes" aria-hidden="true">////</span>
@@ -201,8 +201,8 @@
                         <li class="reveal" data-categories="full web b2b" data-project="silverwebs" data-title="Silverwebs">
                             <article class="project-card hud-card">
                                 <div class="project-card__media project-card__media--left">
-                                    <img src="/Img/proyectos/silverwebs.webp" alt="Vista previa del sitio de Silverwebs" data-i18n-alt="proj_silverwebs_alt" width="840"
-                                        height="436" loading="lazy" decoding="async">
+                                    <img src="/Img/proyectos/silverwebs.webp" alt="Vista previa del sitio de Silverwebs" data-i18n-alt="proj_silverwebs_alt" width="1600"
+                                        height="846" loading="lazy" decoding="async">
                                     <a class="project-card__ext" href="https://silverwebs.dev/" target="_blank" rel="noopener noreferrer"
                                         aria-label="Abrir Silverwebs" data-i18n-aria="proj_open_silverwebs">
                                         <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-external"></use></svg>
@@ -338,8 +338,8 @@
         </div>
     </div>
 
-    <script src="/js/translations.js?v=3.4"></script>
-    <script src="/js/main.js?v=3.4"></script>
+    <script src="/js/translations.js?v=3.10"></script>
+    <script src="/js/main.js?v=3.10"></script>
 </body>
 
 </html>

@@ -518,6 +518,30 @@
 .js .hero__side > :nth-child(1) { animation-delay: 0.2s; }
 .js .hero__side > :nth-child(2) { animation-delay: 0.35s; }
 
+/* Tipeo del título y de developer.ts (main.js parte el texto en .tw-char) */
+@media (prefers-reduced-motion: no-preference) {
+    .js [data-typewriter]:not(.is-typing) {
+        visibility: hidden;
+    }
+}
+
+.is-typing:not(.is-done) .tw-char:not(.is-shown),
+.is-typing:not(.is-done) .cursor,
+.is-typing:not(.is-done) .ln:not(.is-started)::before {
+    visibility: hidden;
+}
+
+.tw-char.is-caret::after {
+    content: var(--caret, '_');
+    position: absolute;
+    color: var(--accent-cyan);
+    text-shadow: var(--glow-cyan);
+}
+
+.code-window__body[data-typewriter] {
+    --caret: '▌';
+}
+
 @media (max-width: 1199px) {
     .hero__grid {
         grid-template-columns: 1fr;
@@ -783,6 +807,53 @@ main > .section:first-child {
     color: var(--terminal-green);
     text-transform: none;
     letter-spacing: 0;
+}
+
+/* Cinta de tecnologías en bucle infinito (sin JS o con movimiento reducido queda como cuadrícula) */
+.tech-marquee {
+    --marquee-gap: 12px;
+    margin-top: 10px;
+}
+
+.tech-marquee .tech-marquee__track {
+    margin-top: 0;
+}
+
+.tech-chip > .icon {
+    width: 2.2rem;
+    height: 2.2rem;
+    color: var(--accent-cyan);
+}
+
+.tech-marquee.is-running {
+    overflow: hidden;
+    /* Desvanece los bordes para que los chips entren y salgan suavemente */
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.tech-marquee.is-running .tech-marquee__track {
+    display: flex;
+    gap: var(--marquee-gap);
+    width: max-content;
+    /* El hueco final iguala el de entre chips: así -50% cae justo en el inicio de la copia */
+    padding-right: var(--marquee-gap);
+    animation: marquee 45s linear infinite;
+}
+
+.tech-marquee.is-running .tech-chip {
+    flex: none;
+    min-width: 170px;
+}
+
+.tech-marquee.is-running:hover .tech-marquee__track {
+    animation-play-state: paused;
+}
+
+@keyframes marquee {
+    to {
+        translate: -50% 0;
+    }
 }
 
 @media (max-width: 899px) {
@@ -1984,4 +2055,66 @@ main > .section:first-child {
     margin-bottom: 24px;
     color: var(--text-primary);
     font-size: var(--text-lg);
+}
+
+/* Visor del CV */
+.cv-viewer {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: min(960px, 100%);
+    height: min(92vh, 1200px);
+    padding: 16px 18px 18px;
+    text-align: left;
+}
+
+.cv-viewer__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.cv-viewer__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cv-viewer__close {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    color: var(--text-muted);
+    transition: color var(--transition);
+}
+
+.cv-viewer__close:hover {
+    color: var(--accent-cyan);
+}
+
+.cv-viewer__frame {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    border: 1px solid var(--border-secondary);
+    border-radius: 6px;
+    background: var(--bg-secondary);
+}
+
+@media (max-width: 640px) {
+    .cv-viewer {
+        height: 100%;
+        padding: 12px;
+    }
+
+    .cv-viewer__actions {
+        width: 100%;
+    }
+
+    .cv-viewer__actions .btn {
+        flex: 1;
+    }
 }
