@@ -13,7 +13,7 @@
 
 ## Sobre el proyecto
 
-Mi portafolio personal: proyectos, experiencia, habilidades y un formulario de contacto. Está hecho **sin frameworks ni build tools** —HTML, CSS y JavaScript vanilla— para mantenerlo ligero, rápido y fácil de mantener.
+Mi portafolio personal con estética *Futuristic Tech / Terminal HUD*: proyectos filtrables, experiencia, certificados y un formulario de contacto. Está hecho **sin frameworks ni build tools** —HTML, CSS y JavaScript vanilla— para mantenerlo ligero, rápido y fácil de mantener.
 
 ## Características
 
@@ -22,7 +22,8 @@ Mi portafolio personal: proyectos, experiencia, habilidades y un formulario de c
 - **Accesible**: navegación por teclado, menú y modal con atributos ARIA, enlace para saltar al contenido y respeto de `prefers-reduced-motion`.
 - **Optimizado**: imágenes WebP con dimensiones explícitas y carga diferida, íconos SVG inline reutilizados con `<use>`.
 - **SEO**: metadatos Open Graph, URL canónica y datos estructurados `Person` (JSON-LD).
-- **Animaciones** que respetan `prefers-reduced-motion`: entrada escalonada con `IntersectionObserver`, barra de progreso de lectura con scroll-driven animations, cambio de idioma con View Transitions y sección activa resaltada en el menú.
+- **Páginas independientes** (`/about/`, `/experience/`, `/projects/`, `/contact/`) que comparten navbar, footer y sprite de íconos.
+- **Animaciones** que respetan `prefers-reduced-motion`: entrada escalonada con `IntersectionObserver`, barra de progreso de lectura con scroll-driven animations y cambio de idioma con View Transitions.
 - **Correo protegido**: la dirección no aparece en texto plano en el HTML, para evitar que la recolecten bots de spam.
 - **Formulario de contacto** con [Formspree](https://formspree.io/) y campo trampa contra spam.
 
@@ -38,22 +39,27 @@ Mi portafolio personal: proyectos, experiencia, habilidades y un formulario de c
 ## Estructura
 
 ```
-├── index.html          # Página principal
+├── index.html          # Inicio (hero)
+├── about/index.html    # /about/ — Sobre mí y certificados
+├── experience/index.html # /experience/ — Experiencia laboral
+├── projects/index.html # /projects/ — Proyectos con filtros
+├── contact/index.html  # /contact/ — Formulario de contacto
 ├── 404.html            # Página de error de GitHub Pages
 ├── css/
-│   ├── style.css       # Estilos base, variables y componentes
-│   ├── movil.css       # Ajustes para pantallas ≤ 768px
-│   └── desktop.css     # Ajustes para pantallas ≥ 800px
+│   ├── tokens.css      # Variables de diseño: colores, tipografías, biseles
+│   ├── base.css        # Reset, fondo con cuadrícula, animaciones base
+│   ├── hud.css         # Componentes HUD reutilizables (tarjetas biseladas, botones, etiquetas)
+│   └── sections.css    # Navbar, secciones, footer y modal (cada uno con su responsive)
 ├── js/
 │   ├── translations.js # Textos en español e inglés
-│   └── main.js         # Menú, idioma, carrusel, modal, formulario y animaciones
-├── Img/                # Imágenes (WebP) e íconos
+│   └── main.js         # Menú, idioma, carrusel, filtros, modal, formulario y animaciones
+├── Img/                # Imágenes (WebP); icons.svg es el sprite de íconos compartido
 └── docs/               # CV en PDF (ES / EN)
 ```
 
 ## Ejecutar en local
 
-No requiere instalación. Abre `index.html` en el navegador o sirve la carpeta con cualquier servidor estático:
+No requiere instalación, pero las rutas son absolutas (`/css/...`, `/about/`), así que sirve la carpeta con un servidor estático en lugar de abrir el archivo directamente:
 
 ```bash
 python -m http.server 8000
@@ -62,6 +68,6 @@ python -m http.server 8000
 
 ## Contacto
 
-- Formulario de contacto en [silver442.github.io](https://silver442.github.io/#footer)
+- Formulario de contacto en [silver442.github.io](https://silver442.github.io/contact/)
 - LinkedIn: [Silvestre Hernández](https://www.linkedin.com/in/silvestre-hernandez-822240244/)
 - GitHub: [@silver442](https://github.com/silver442)

@@ -1,0 +1,204 @@
+/* --- BASE & RESET --- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-h) + 32px);
+}
+
+/* Footer siempre al fondo en páginas cortas */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    line-height: 1.6;
+    color: var(--text-primary);
+    background-color: var(--bg-main);
+    background-image:
+        radial-gradient(ellipse 60% 40% at 15% 0%, rgb(0 85 255 / 0.10), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 90% 20%, rgb(0 229 255 / 0.06), transparent 70%),
+        linear-gradient(rgb(12 41 64 / 0.45) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(12 41 64 / 0.45) 1px, transparent 1px);
+    background-size: auto, auto, 40px 40px, 40px 40px;
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+/* Marcas de esquina del viewport */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 14px;
+    z-index: 900;
+    pointer-events: none;
+    --b: linear-gradient(var(--accent-cyan), var(--accent-cyan));
+    background:
+        var(--b) top left / 22px 2px no-repeat,
+        var(--b) top left / 2px 22px no-repeat,
+        var(--b) top right / 22px 2px no-repeat,
+        var(--b) top right / 2px 22px no-repeat,
+        var(--b) bottom left / 22px 2px no-repeat,
+        var(--b) bottom left / 2px 22px no-repeat,
+        var(--b) bottom right / 22px 2px no-repeat,
+        var(--b) bottom right / 2px 22px no-repeat;
+    opacity: 0.55;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-display);
+    color: var(--text-primary);
+    line-height: 1.15;
+}
+
+.icon {
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 3px;
+}
+
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100px;
+    z-index: 3000;
+    padding: 10px 16px;
+    background: var(--accent-blue);
+    color: var(--text-white);
+    font-family: var(--font-display);
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+main {
+    flex: 1;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* --- SCROLLBAR --- */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-secondary);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-cyan-sec);
+}
+
+/* --- SCROLL REVEAL --- */
+.js .reveal {
+    opacity: 0;
+    translate: 0 24px;
+    transition: opacity 0.6s ease var(--reveal-delay, 0ms), translate 0.6s ease var(--reveal-delay, 0ms);
+}
+
+.js .reveal.is-visible {
+    opacity: 1;
+    translate: none;
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        translate: 0 18px;
+    }
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes pulse {
+    50% {
+        box-shadow: 0 0 0 6px rgb(0 255 171 / 0);
+    }
+}
+
+/* --- LANGUAGE CHANGE (View Transitions) --- */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.35s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
