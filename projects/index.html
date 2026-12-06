@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title_projects">Proyectos | Silvestre Hernández</title>
+    <meta name="description" content="Proyectos de Silvestre Hernández: Cashi, KingQuinela, Silverwebs, Altralum y DigiTutos.">
+    <link rel="canonical" href="https://silver442.github.io/projects/">
+    <meta name="theme-color" content="#020B14">
+
+    <!-- Open Graph / redes sociales -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Silvestre Hernández">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:title" content="Proyectos | Silvestre Hernández">
+    <meta property="og:description" content="Proyectos de Silvestre Hernández: Cashi, KingQuinela, Silverwebs, Altralum y DigiTutos.">
+    <meta property="og:image" content="https://silver442.github.io/Img/og-image.jpg">
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="600">
+    <meta property="og:url" content="https://silver442.github.io/projects/">
+    <meta name="twitter:card" content="summary">
+
+    <!-- Marca que JS está activo para habilitar las animaciones de entrada -->
+    <script>document.documentElement.classList.add('js');</script>
+
+    <link rel="icon" href="/Img/Logo.ico">
+    <link rel="apple-touch-icon" href="/Img/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/devicon.min.css">
+    <link rel="stylesheet" href="/css/tokens.css?v=3.3">
+    <link rel="stylesheet" href="/css/base.css?v=3.3">
+    <link rel="stylesheet" href="/css/hud.css?v=3.3">
+    <link rel="stylesheet" href="/css/sections.css?v=3.3">
+</head>
+
+<body>
+    <a class="skip-link" href="#content-main" data-i18n="skip_link">Saltar al contenido</a>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <nav class="navbar__inner hud-card" aria-label="Principal">
+            <a class="navbar__logo" href="/" aria-label="&lt;SH /&gt; Inicio" data-i18n-aria="nav_home">&lt;SH /&gt;</a>
+            <span class="navbar__divider" aria-hidden="true"></span>
+            <span class="navbar__progress" aria-hidden="true"></span>
+            <button class="hamburger" id="hamburger" type="button" aria-expanded="false" aria-controls="main-nav"
+                aria-label="Abrir menú" data-i18n-aria="nav_menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <div class="navbar__panel" id="main-nav">
+                <ul class="main-nav">
+                    <li class="main-nav__item"><a href="/about/" data-i18n="nav_about">Sobre mí</a></li>
+                    <li class="main-nav__item"><a href="/experience/" data-i18n="nav_experience">Experiencia</a></li>
+                    <li class="main-nav__item"><a href="/projects/" class="active" aria-current="page" data-i18n="nav_projects">Proyectos</a></li>
+                    <li class="main-nav__item"><a href="/contact/" data-i18n="nav_contact">Contacto</a></li>
+                </ul>
+                <div class="navbar__actions">
+                    <div class="lang-menu">
+                        <button class="lang-menu__btn" id="lang-btn" type="button" aria-haspopup="menu"
+                            aria-expanded="false" aria-controls="lang-list">
+                            <span class="visually-hidden" data-i18n="lang_label">Idioma:</span>
+                            <span id="lang-current">ES</span>
+                            <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-chevron"></use></svg>
+                        </button>
+                        <ul class="lang-menu__list hud-card" id="lang-list" role="menu" hidden>
+                            <li role="none"><button type="button" role="menuitemradio" data-lang="es" lang="es">ES <span>Español</span></button></li>
+                            <li role="none"><button type="button" role="menuitemradio" data-lang="en" lang="en">EN <span>English</span></button></li>
+                        </ul>
+                    </div>
+                    <a class="btn btn--primary btn--sm" id="resume-link" href="/docs/CV_Silvestre_DesarrolladorSoftware.pdf"
+                        target="_blank" rel="noopener noreferrer">
+                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-doc"></use></svg>
+                        <span data-i18n="nav_resume">CV</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="content-main">
+
+        <!-- Proyectos -->
+        <section class="section container" id="section-projects" aria-labelledby="projects-title">
+            <div class="section__head section__head--split">
+                <div>
+                    <p class="hud-label section__kicker"><span class="hud-label__caret" aria-hidden="true">&gt;</span> projects.exe</p>
+                    <h1 class="section__title hud-title" id="projects-title"><span data-i18n="projects_title">Mis proyectos</span> <span class="cursor" aria-hidden="true">_</span></h1>
+                    <p class="section__intro" data-i18n="projects_intro">Una selección de proyectos donde convertí ideas en
+                        productos reales y funcionales.</p>
+                </div>
+                <ul class="metrics">
+                    <li class="metric-card hud-card reveal">
+                        <svg class="metric-card__icon" aria-hidden="true"><use href="/Img/icons.svg#icon-code"></use></svg>
+                        <div><span class="metric-card__value">10+</span><span class="metric-card__label" data-i18n="metric_built">Proyectos construidos</span></div>
+                    </li>
+                    <li class="metric-card hud-card reveal">
+                        <svg class="metric-card__icon" aria-hidden="true"><use href="/Img/icons.svg#icon-layers"></use></svg>
+                        <div><span class="metric-card__value">4</span><span class="metric-card__label" data-i18n="metric_full">Productos completos</span></div>
+                    </li>
+                    <li class="metric-card hud-card reveal">
+                        <svg class="metric-card__icon" aria-hidden="true"><use href="/Img/icons.svg#icon-github"></use></svg>
+                        <div><span class="metric-card__value">100%</span><span class="metric-card__label" data-i18n="metric_source">Con código fuente</span></div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="projects__grid">
+                <aside class="filters hud-card" aria-labelledby="filters-label">
+                    <p class="hud-label filters__label" id="filters-label"><span class="hud-label__caret" aria-hidden="true">&gt;</span> filters <span class="hud-slashes" aria-hidden="true">////</span></p>
+                    <ul class="filters__list">
+                        <li><button type="button" class="filter-btn" data-filter="all" aria-pressed="true">
+                            <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-grid"></use></svg>
+                            <span data-i18n="filter_all">Todos</span> <span class="filter-btn__count"></span></button></li>
+                        <li><button type="button" class="filter-btn" data-filter="full" aria-pressed="false">
+                            <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-layers"></use></svg>
+                            <span data-i18n="filter_full">Productos completos</span> <span class="filter-btn__count"></span></button></li>
+                        <li><button type="button" class="filter-btn" data-filter="web" aria-pressed="false">
+                            <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-globe"></use></svg>
+                            <span data-i18n="filter_web">Apps web</span> <span class="filter-btn__count"></span></button></li>
+                        <li><button type="button" class="filter-btn" data-filter="b2b" aria-pressed="false">
+                            <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-box"></use></svg>
+                            <span>B2B / SaaS</span> <span class="filter-btn__count"></span></button></li>
+                        <li><button type="button" class="filter-btn" data-filter="ecommerce" aria-pressed="false">
+                            <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-cart"></use></svg>
+                            <span>E-commerce</span> <span class="filter-btn__count"></span></button></li>
+                        <li><button type="button" class="filter-btn" data-filter="personal" aria-pressed="false">
+                            <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-cap"></use></svg>
+                            <span data-i18n="filter_personal">Personal</span> <span class="filter-btn__count"></span></button></li>
+                    </ul>
+                    <div class="filters__wave" aria-hidden="true"></div>
+                </aside>
+
+                <div class="projects__main">
+                    <p class="visually-hidden" id="filter-status" role="status" aria-live="polite"></p>
+
+                    <article class="featured hud-card hud-card--glow reveal" data-categories="full web b2b">
+                        <div class="featured__media">
+                            <span class="featured__badge"><svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-star"></use></svg><span data-i18n="proj_featured">Proyecto destacado</span></span>
+                            <img src="/Img/proyectos/Finanzasdms.webp" alt="Vista previa del panel de Cashi" data-i18n-alt="proj_cashi_alt"
+                                width="840" height="404" loading="lazy" decoding="async">
+                        </div>
+                        <div class="featured__body">
+                            <span class="hud-slashes featured__slashes" aria-hidden="true">////</span>
+                            <h2 class="featured__title"><span class="hud-label__caret" aria-hidden="true">&gt;</span> cashi</h2>
+                            <p class="featured__desc" data-i18n="proj_cashi_desc">Plataforma fintech para gestión de finanzas
+                                personales, administración de préstamos y control de carteras de inversión.</p>
+                            <ul class="tags tags--icons">
+                                <li class="tag"><i class="devicon-react-original colored" aria-hidden="true"></i>React</li>
+                                <li class="tag"><i class="devicon-nestjs-original colored" aria-hidden="true"></i>NestJS</li>
+                                <li class="tag"><i class="devicon-postgresql-plain colored" aria-hidden="true"></i>PostgreSQL</li>
+                                <li class="tag"><i class="devicon-prisma-original" aria-hidden="true"></i>Prisma</li>
+                                <li class="tag"><i class="devicon-docker-plain colored" aria-hidden="true"></i>Docker</li>
+                            </ul>
+                            <div class="featured__btns">
+                                <a class="btn btn--primary" href="https://cashi.dev" target="_blank" rel="noopener noreferrer">
+                                    <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-external"></use></svg>
+                                    <span data-i18n="proj_view">Ver proyecto</span>
+                                    <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-arrow-up-right"></use></svg>
+                                </a>
+                                <a class="btn btn--secondary" href="https://github.com/silver442/finanzasdms-web" target="_blank" rel="noopener noreferrer">
+                                    <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-github"></use></svg>
+                                    <span data-i18n="proj_source">Código fuente</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <ul class="projects-grid" id="container-projects">
+                        <li class="reveal" data-categories="full web">
+                            <article class="project-card hud-card">
+                                <div class="project-card__media">
+                                    <img src="/Img/proyectos/kingquinela.webp" alt="Logo de KingQuinela" width="840" height="672"
+                                        loading="lazy" decoding="async">
+                                    <a class="project-card__ext" href="https://kingquinelas.online" target="_blank" rel="noopener noreferrer"
+                                        aria-label="Abrir KingQuinela" data-i18n-aria="proj_open_kingquinela">
+                                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-external"></use></svg>
+                                    </a>
+                                </div>
+                                <div class="project-card__head">
+                                    <h2>KingQuinela</h2>
+                                    <button class="project-card__code" type="button" data-modal-open aria-label="Repositorio privado" data-i18n-aria="proj_private">
+                                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-lock"></use></svg>
+                                    </button>
+                                </div>
+                                <p class="project-card__desc" data-i18n="proj_kingquinela_desc">App de quinielas con marcadores en tiempo real, chat y panel de administración.</p>
+                                <ul class="tags">
+                                    <li class="tag">Next.js</li>
+                                    <li class="tag">Supabase</li>
+                                    <li class="tag">PostgreSQL</li>
+                                </ul>
+                            </article>
+                        </li>
+
+                        <li class="reveal" data-categories="full web b2b">
+                            <article class="project-card hud-card">
+                                <div class="project-card__media project-card__media--left">
+                                    <img src="/Img/proyectos/silverwebs.webp" alt="Vista previa del sitio de Silverwebs" width="840"
+                                        height="436" loading="lazy" decoding="async">
+                                    <a class="project-card__ext" href="https://silverwebs.dev/" target="_blank" rel="noopener noreferrer"
+                                        aria-label="Abrir Silverwebs" data-i18n-aria="proj_open_silverwebs">
+                                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-external"></use></svg>
+                                    </a>
+                                </div>
+                                <div class="project-card__head">
+                                    <h2>Silverwebs</h2>
+                                    <a class="project-card__code" href="https://github.com/silver442/silverwebs" target="_blank"
+                                        rel="noopener noreferrer" aria-label="Código de Silverwebs en GitHub" data-i18n-aria="proj_code_silverwebs">
+                                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-github"></use></svg>
+                                    </a>
+                                </div>
+                                <p class="project-card__desc" data-i18n="proj_silverwebs_desc">Mi servicio freelance: sitios web a la medida y sin suscripciones.</p>
+                                <ul class="tags">
+                                    <li class="tag">Next.js</li>
+                                    <li class="tag">TypeScript</li>
+                                    <li class="tag">React</li>
+                                </ul>
+                            </article>
+                        </li>
+
+                        <li class="reveal" data-categories="full web ecommerce">
+                            <article class="project-card hud-card">
+                                <div class="project-card__media project-card__media--left">
+                                    <img src="/Img/proyectos/Altralum.webp" alt="Vista previa del e-commerce de Altralum" width="840"
+                                        height="380" loading="lazy" decoding="async">
+                                    <a class="project-card__ext" href="https://altralum.com/" target="_blank" rel="noopener noreferrer"
+                                        aria-label="Abrir Altralum" data-i18n-aria="proj_open_altralum">
+                                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-external"></use></svg>
+                                    </a>
+                                </div>
+                                <div class="project-card__head">
+                                    <h2>Altralum</h2>
+                                    <button class="project-card__code" type="button" data-modal-open aria-label="Repositorio privado" data-i18n-aria="proj_private">
+                                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-lock"></use></svg>
+                                    </button>
+                                </div>
+                                <p class="project-card__desc" data-i18n="proj_altralum_desc">E-commerce para un cliente de iluminación con catálogo y sistema de pedidos.</p>
+                                <ul class="tags">
+                                    <li class="tag">React</li>
+                                    <li class="tag">Tailwind</li>
+                                    <li class="tag">PostgreSQL</li>
+                                </ul>
+                            </article>
+                        </li>
+
+                        <li class="reveal" data-categories="web personal">
+                            <article class="project-card hud-card">
+                                <div class="project-card__media">
+                                    <img src="/Img/proyectos/digitutos.webp" alt="Vista previa de la página de DigiTutos" width="840"
+                                        height="473" loading="lazy" decoding="async">
+                                    <a class="project-card__ext" href="https://digitutos.com" target="_blank" rel="noopener noreferrer"
+                                        aria-label="Abrir DigiTutos" data-i18n-aria="proj_open_digitutos">
+                                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-external"></use></svg>
+                                    </a>
+                                </div>
+                                <div class="project-card__head">
+                                    <h2>DigiTutos</h2>
+                                    <a class="project-card__code" href="https://www.youtube.com/@DigiTutos" target="_blank"
+                                        rel="noopener noreferrer" aria-label="Canal de YouTube de DigiTutos" data-i18n-aria="proj_channel_digitutos">
+                                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-youtube"></use></svg>
+                                    </a>
+                                </div>
+                                <p class="project-card__desc" data-i18n="proj_digitutos_desc">Landing page de mi canal de YouTube de tutoriales de tecnología.</p>
+                                <ul class="tags">
+                                    <li class="tag">HTML</li>
+                                    <li class="tag">CSS</li>
+                                </ul>
+                            </article>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer" class="footer container">
+        <div class="footer__connect">
+            <p class="hud-label"><span class="hud-label__caret" aria-hidden="true">&gt;</span> connect_with_me <span class="hud-slashes" aria-hidden="true">////</span></p>
+            <span class="footer__sep" aria-hidden="true">|</span>
+            <ul class="footer__links">
+                <li>
+                    <a class="social-btn" href="https://github.com/silver442" target="_blank" rel="noopener noreferrer">
+                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-github"></use></svg>
+                        <span>GitHub</span>
+                        <svg class="icon social-btn__arrow" aria-hidden="true"><use href="/Img/icons.svg#icon-arrow-up-right"></use></svg>
+                    </a>
+                </li>
+                <li>
+                    <a class="social-btn" href="https://www.linkedin.com/in/silvestre-hernandez-822240244/" target="_blank" rel="noopener noreferrer">
+                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-linkedin"></use></svg>
+                        <span>LinkedIn</span>
+                        <svg class="icon social-btn__arrow" aria-hidden="true"><use href="/Img/icons.svg#icon-arrow-up-right"></use></svg>
+                    </a>
+                </li>
+                <li>
+                    <a class="social-btn js-mail" href="/contact/" data-user="silvestre.hdz.h" data-domain="gmail.com">
+                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-mail"></use></svg>
+                        <span>Email</span>
+                        <svg class="icon social-btn__arrow" aria-hidden="true"><use href="/Img/icons.svg#icon-arrow-up-right"></use></svg>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="footer__bar hud-card">
+            <p>&copy; <span id="year">2026</span> Silvestre Hernández Hernández</p>
+            <span class="footer__sep" aria-hidden="true">|</span>
+            <p data-i18n="footer_built">Diseñado y desarrollado por mí con HTML, CSS y JavaScript.</p>
+            <span class="footer__sep" aria-hidden="true">|</span>
+            <a class="footer__source" href="https://github.com/silver442/silver442.github.io" target="_blank" rel="noopener noreferrer">
+                <span aria-hidden="true">&lt;/&gt;</span>
+                <span data-i18n="footer_code">Ver código fuente</span>
+                <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-arrow-up-right"></use></svg>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Modal de repositorio privado -->
+    <div id="custom-modal" class="modal-overlay">
+        <div class="modal-content hud-card hud-card--glow" role="dialog" aria-modal="true" aria-labelledby="modal-text">
+            <button type="button" class="modal-close" data-modal-close aria-label="Cerrar" data-i18n-aria="modal_close">
+                <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-x"></use></svg>
+            </button>
+            <p class="hud-label"><span class="hud-label__caret" aria-hidden="true">&gt;</span> access --private</p>
+            <div class="modal-icon">
+                <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-lock"></use></svg>
+            </div>
+            <p id="modal-text" data-i18n="proj_private_repo">Repositorio privado, ya que es un proyecto para un cliente.</p>
+            <button type="button" class="btn btn--primary" data-modal-close data-i18n="btn_understood">Entendido</button>
+        </div>
+    </div>
+
+    <script src="/js/translations.js?v=3.3"></script>
+    <script src="/js/main.js?v=3.3"></script>
+</body>
+
+</html>

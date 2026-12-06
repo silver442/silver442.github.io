@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title_experience">Experiencia | Silvestre Hernández</title>
+    <meta name="description" content="Experiencia laboral de Silvestre Hernández como desarrollador web y de software: Silverwebs, BAINUB y E-Software.">
+    <link rel="canonical" href="https://silver442.github.io/experience/">
+    <meta name="theme-color" content="#020B14">
+
+    <!-- Open Graph / redes sociales -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Silvestre Hernández">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:title" content="Experiencia | Silvestre Hernández">
+    <meta property="og:description" content="Experiencia laboral de Silvestre Hernández como desarrollador web y de software: Silverwebs, BAINUB y E-Software.">
+    <meta property="og:image" content="https://silver442.github.io/Img/og-image.jpg">
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="600">
+    <meta property="og:url" content="https://silver442.github.io/experience/">
+    <meta name="twitter:card" content="summary">
+
+    <!-- Marca que JS está activo para habilitar las animaciones de entrada -->
+    <script>document.documentElement.classList.add('js');</script>
+
+    <link rel="icon" href="/Img/Logo.ico">
+    <link rel="apple-touch-icon" href="/Img/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/devicon.min.css">
+    <link rel="stylesheet" href="/css/tokens.css?v=3.3">
+    <link rel="stylesheet" href="/css/base.css?v=3.3">
+    <link rel="stylesheet" href="/css/hud.css?v=3.3">
+    <link rel="stylesheet" href="/css/sections.css?v=3.3">
+</head>
+
+<body>
+    <a class="skip-link" href="#content-main" data-i18n="skip_link">Saltar al contenido</a>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <nav class="navbar__inner hud-card" aria-label="Principal">
+            <a class="navbar__logo" href="/" aria-label="&lt;SH /&gt; Inicio" data-i18n-aria="nav_home">&lt;SH /&gt;</a>
+            <span class="navbar__divider" aria-hidden="true"></span>
+            <span class="navbar__progress" aria-hidden="true"></span>
+            <button class="hamburger" id="hamburger" type="button" aria-expanded="false" aria-controls="main-nav"
+                aria-label="Abrir menú" data-i18n-aria="nav_menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <div class="navbar__panel" id="main-nav">
+                <ul class="main-nav">
+                    <li class="main-nav__item"><a href="/about/" data-i18n="nav_about">Sobre mí</a></li>
+                    <li class="main-nav__item"><a href="/experience/" class="active" aria-current="page" data-i18n="nav_experience">Experiencia</a></li>
+                    <li class="main-nav__item"><a href="/projects/" data-i18n="nav_projects">Proyectos</a></li>
+                    <li class="main-nav__item"><a href="/contact/" data-i18n="nav_contact">Contacto</a></li>
+                </ul>
+                <div class="navbar__actions">
+                    <div class="lang-menu">
+                        <button class="lang-menu__btn" id="lang-btn" type="button" aria-haspopup="menu"
+                            aria-expanded="false" aria-controls="lang-list">
+                            <span class="visually-hidden" data-i18n="lang_label">Idioma:</span>
+                            <span id="lang-current">ES</span>
+                            <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-chevron"></use></svg>
+                        </button>
+                        <ul class="lang-menu__list hud-card" id="lang-list" role="menu" hidden>
+                            <li role="none"><button type="button" role="menuitemradio" data-lang="es" lang="es">ES <span>Español</span></button></li>
+                            <li role="none"><button type="button" role="menuitemradio" data-lang="en" lang="en">EN <span>English</span></button></li>
+                        </ul>
+                    </div>
+                    <a class="btn btn--primary btn--sm" id="resume-link" href="/docs/CV_Silvestre_DesarrolladorSoftware.pdf"
+                        target="_blank" rel="noopener noreferrer">
+                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-doc"></use></svg>
+                        <span data-i18n="nav_resume">CV</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="content-main">
+
+        <!-- Experiencia -->
+        <section class="section container" id="section-experience" aria-labelledby="exp-title">
+            <div class="section__head section__head--split">
+                <div>
+                    <p class="hud-label section__kicker"><span class="hud-label__caret" aria-hidden="true">&gt;</span> experience.log</p>
+                    <h1 class="section__title hud-title" id="exp-title"><span data-i18n="exp_title">Experiencia laboral</span> <span class="cursor" aria-hidden="true">_</span></h1>
+                    <p class="section__intro" data-i18n="exp_intro">Mi trayectoria profesional construyendo productos reales,
+                        resolviendo problemas y creando valor con tecnología.</p>
+                </div>
+                <ul class="metrics">
+                    <li class="metric-card hud-card reveal">
+                        <svg class="metric-card__icon" aria-hidden="true"><use href="/Img/icons.svg#icon-briefcase"></use></svg>
+                        <div><span class="metric-card__value">3+</span><span class="metric-card__label" data-i18n="metric_years">Años de experiencia</span></div>
+                    </li>
+                    <li class="metric-card hud-card reveal">
+                        <svg class="metric-card__icon" aria-hidden="true"><use href="/Img/icons.svg#icon-layers"></use></svg>
+                        <div><span class="metric-card__value">3</span><span class="metric-card__label" data-i18n="metric_companies">Empresas / Clientes</span></div>
+                    </li>
+                    <li class="metric-card hud-card reveal">
+                        <svg class="metric-card__icon" aria-hidden="true"><use href="/Img/icons.svg#icon-code"></use></svg>
+                        <div><span class="metric-card__value">10+</span><span class="metric-card__label" data-i18n="metric_delivered">Proyectos entregados</span></div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="exp__grid">
+                <div class="exp__art hud-card hud-card--glow" aria-hidden="true">
+                    <img src="/Img/hud/setup.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+                </div>
+
+                <div class="timeline-panel hud-card hud-card--tab">
+                    <p class="hud-label timeline-panel__label"><span class="hud-label__caret" aria-hidden="true">&gt;</span> career_timeline --work <span class="hud-slashes" aria-hidden="true">/////</span></p>
+                    <ol class="timeline">
+                        <li class="tl-item reveal">
+                            <div class="tl-node"><span class="tl-date tl-date--now" data-i18n="exp_now">Actualidad</span><span class="tl-dot" aria-hidden="true"></span></div>
+                            <article class="tl-card hud-card hud-card--sm">
+                                <div class="tl-card__logo tl-card__logo--dark">
+                                    <img src="/Img/logo_silverwebs.webp" width="45" height="45" loading="lazy" alt="Logo de Silverwebs">
+                                </div>
+                                <div class="tl-card__body">
+                                    <header class="tl-card__head">
+                                        <div>
+                                            <h2 data-i18n="exp0_role">Desarrollador Web Freelance</h2>
+                                            <p class="tl-card__company">Silverwebs</p>
+                                        </div>
+                                        <span class="tl-card__date"><svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-calendar"></use></svg><span data-i18n="exp0_date">Ago 2026 - Actualidad</span></span>
+                                    </header>
+                                    <ul class="tl-card__tasks">
+                                        <li data-i18n="exp0_task1">Diseño y desarrollo sitios web a la medida para negocios, desde el
+                                            levantamiento de requerimientos hasta el despliegue en Vercel.</li>
+                                        <li data-i18n="exp0_task2">Construyo con Next.js y TypeScript e integro bases de datos según la
+                                            complejidad de cada proyecto; el cliente es dueño de su código y evita pagar suscripciones.</li>
+                                    </ul>
+                                    <ul class="tags">
+                                        <li class="tag">Next.js</li>
+                                        <li class="tag">TypeScript</li>
+                                        <li class="tag">React</li>
+                                        <li class="tag">Vercel</li>
+                                    </ul>
+                                </div>
+                            </article>
+                        </li>
+
+                        <li class="tl-item reveal">
+                            <div class="tl-node"><span class="tl-date">2025 - 2026</span><span class="tl-dot" aria-hidden="true"></span></div>
+                            <article class="tl-card hud-card hud-card--sm">
+                                <div class="tl-card__logo">
+                                    <img src="/Img/logo_bainub.webp" width="96" height="96" loading="lazy" alt="Logo de BAINUB">
+                                </div>
+                                <div class="tl-card__body">
+                                    <header class="tl-card__head">
+                                        <div>
+                                            <h2 data-i18n="exp1_role">Desarrollador Web</h2>
+                                            <p class="tl-card__company">BAINUB</p>
+                                        </div>
+                                        <span class="tl-card__date"><svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-calendar"></use></svg><span data-i18n="exp1_date">Mar 2025 - Sep 2026</span></span>
+                                    </header>
+                                    <ul class="tl-card__tasks">
+                                        <li data-i18n="exp1_task1">Lideré el desarrollo de interfaces UI responsivas en React, mejorando
+                                            la retención de usuarios.</li>
+                                        <li data-i18n="exp1_task2">Implementé nuevas funcionalidades core para la plataforma B2B,
+                                            optimizando el rendimiento del cliente.</li>
+                                    </ul>
+                                    <ul class="tags">
+                                        <li class="tag">React</li>
+                                        <li class="tag">JavaScript</li>
+                                        <li class="tag">HTML/CSS</li>
+                                    </ul>
+                                </div>
+                            </article>
+                        </li>
+
+                        <li class="tl-item reveal">
+                            <div class="tl-node"><span class="tl-date">2023</span><span class="tl-dot" aria-hidden="true"></span></div>
+                            <article class="tl-card hud-card hud-card--sm">
+                                <div class="tl-card__logo">
+                                    <img src="/Img/logo_esoftware.webp" width="96" height="96" loading="lazy" alt="Logo de E-Software">
+                                </div>
+                                <div class="tl-card__body">
+                                    <header class="tl-card__head">
+                                        <div>
+                                            <h2 data-i18n="exp2_role">Desarrollador de software</h2>
+                                            <p class="tl-card__company">E-Software</p>
+                                        </div>
+                                        <span class="tl-card__date"><svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-calendar"></use></svg><span data-i18n="exp2_date">Jun 2023 - Dic 2023</span></span>
+                                    </header>
+                                    <ul class="tl-card__tasks">
+                                        <li data-i18n="exp2_task1">Mejoré la UX/UI refactorizando componentes del frontend,
+                                            incrementando la velocidad de carga.</li>
+                                        <li data-i18n="exp2_task2">Optimicé consultas complejas en SQL, garantizando la integridad de
+                                            datos y reduciendo tiempos de respuesta.</li>
+                                    </ul>
+                                    <ul class="tags">
+                                        <li class="tag">JavaScript</li>
+                                        <li class="tag">SQL</li>
+                                    </ul>
+                                </div>
+                            </article>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer" class="footer container">
+        <div class="footer__connect">
+            <p class="hud-label"><span class="hud-label__caret" aria-hidden="true">&gt;</span> connect_with_me <span class="hud-slashes" aria-hidden="true">////</span></p>
+            <span class="footer__sep" aria-hidden="true">|</span>
+            <ul class="footer__links">
+                <li>
+                    <a class="social-btn" href="https://github.com/silver442" target="_blank" rel="noopener noreferrer">
+                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-github"></use></svg>
+                        <span>GitHub</span>
+                        <svg class="icon social-btn__arrow" aria-hidden="true"><use href="/Img/icons.svg#icon-arrow-up-right"></use></svg>
+                    </a>
+                </li>
+                <li>
+                    <a class="social-btn" href="https://www.linkedin.com/in/silvestre-hernandez-822240244/" target="_blank" rel="noopener noreferrer">
+                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-linkedin"></use></svg>
+                        <span>LinkedIn</span>
+                        <svg class="icon social-btn__arrow" aria-hidden="true"><use href="/Img/icons.svg#icon-arrow-up-right"></use></svg>
+                    </a>
+                </li>
+                <li>
+                    <a class="social-btn js-mail" href="/contact/" data-user="silvestre.hdz.h" data-domain="gmail.com">
+                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-mail"></use></svg>
+                        <span>Email</span>
+                        <svg class="icon social-btn__arrow" aria-hidden="true"><use href="/Img/icons.svg#icon-arrow-up-right"></use></svg>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="footer__bar hud-card">
+            <p>&copy; <span id="year">2026</span> Silvestre Hernández Hernández</p>
+            <span class="footer__sep" aria-hidden="true">|</span>
+            <p data-i18n="footer_built">Diseñado y desarrollado por mí con HTML, CSS y JavaScript.</p>
+            <span class="footer__sep" aria-hidden="true">|</span>
+            <a class="footer__source" href="https://github.com/silver442/silver442.github.io" target="_blank" rel="noopener noreferrer">
+                <span aria-hidden="true">&lt;/&gt;</span>
+                <span data-i18n="footer_code">Ver código fuente</span>
+                <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-arrow-up-right"></use></svg>
+            </a>
+        </div>
+    </footer>
+
+    <script src="/js/translations.js?v=3.3"></script>
+    <script src="/js/main.js?v=3.3"></script>
+</body>
+
+</html>

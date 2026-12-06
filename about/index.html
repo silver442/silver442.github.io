@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title_about">Sobre mí | Silvestre Hernández</title>
+    <meta name="description" content="Conoce a Silvestre Hernández: Ingeniero en Tecnología de Software (UANL) y desarrollador full-stack en Monterrey.">
+    <link rel="canonical" href="https://silver442.github.io/about/">
+    <meta name="theme-color" content="#020B14">
+
+    <!-- Open Graph / redes sociales -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Silvestre Hernández">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:title" content="Sobre mí | Silvestre Hernández">
+    <meta property="og:description" content="Conoce a Silvestre Hernández: Ingeniero en Tecnología de Software (UANL) y desarrollador full-stack en Monterrey.">
+    <meta property="og:image" content="https://silver442.github.io/Img/og-image.jpg">
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="600">
+    <meta property="og:url" content="https://silver442.github.io/about/">
+    <meta name="twitter:card" content="summary">
+
+    <!-- Marca que JS está activo para habilitar las animaciones de entrada -->
+    <script>document.documentElement.classList.add('js');</script>
+
+    <link rel="icon" href="/Img/Logo.ico">
+    <link rel="apple-touch-icon" href="/Img/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/devicon.min.css">
+    <link rel="stylesheet" href="/css/tokens.css?v=3.3">
+    <link rel="stylesheet" href="/css/base.css?v=3.3">
+    <link rel="stylesheet" href="/css/hud.css?v=3.3">
+    <link rel="stylesheet" href="/css/sections.css?v=3.3">
+</head>
+
+<body>
+    <a class="skip-link" href="#content-main" data-i18n="skip_link">Saltar al contenido</a>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <nav class="navbar__inner hud-card" aria-label="Principal">
+            <a class="navbar__logo" href="/" aria-label="&lt;SH /&gt; Inicio" data-i18n-aria="nav_home">&lt;SH /&gt;</a>
+            <span class="navbar__divider" aria-hidden="true"></span>
+            <span class="navbar__progress" aria-hidden="true"></span>
+            <button class="hamburger" id="hamburger" type="button" aria-expanded="false" aria-controls="main-nav"
+                aria-label="Abrir menú" data-i18n-aria="nav_menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <div class="navbar__panel" id="main-nav">
+                <ul class="main-nav">
+                    <li class="main-nav__item"><a href="/about/" class="active" aria-current="page" data-i18n="nav_about">Sobre mí</a></li>
+                    <li class="main-nav__item"><a href="/experience/" data-i18n="nav_experience">Experiencia</a></li>
+                    <li class="main-nav__item"><a href="/projects/" data-i18n="nav_projects">Proyectos</a></li>
+                    <li class="main-nav__item"><a href="/contact/" data-i18n="nav_contact">Contacto</a></li>
+                </ul>
+                <div class="navbar__actions">
+                    <div class="lang-menu">
+                        <button class="lang-menu__btn" id="lang-btn" type="button" aria-haspopup="menu"
+                            aria-expanded="false" aria-controls="lang-list">
+                            <span class="visually-hidden" data-i18n="lang_label">Idioma:</span>
+                            <span id="lang-current">ES</span>
+                            <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-chevron"></use></svg>
+                        </button>
+                        <ul class="lang-menu__list hud-card" id="lang-list" role="menu" hidden>
+                            <li role="none"><button type="button" role="menuitemradio" data-lang="es" lang="es">ES <span>Español</span></button></li>
+                            <li role="none"><button type="button" role="menuitemradio" data-lang="en" lang="en">EN <span>English</span></button></li>
+                        </ul>
+                    </div>
+                    <a class="btn btn--primary btn--sm" id="resume-link" href="/docs/CV_Silvestre_DesarrolladorSoftware.pdf"
+                        target="_blank" rel="noopener noreferrer">
+                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-doc"></use></svg>
+                        <span data-i18n="nav_resume">CV</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="content-main">
+
+        <!-- Sobre mí -->
+        <section class="section container" id="section-about" aria-labelledby="about-title">
+            <div class="about__grid">
+                <div class="about__intro">
+                    <p class="hud-label section__kicker"><span class="hud-label__caret" aria-hidden="true">&gt;</span> about_me --info</p>
+                    <h1 class="section__title hud-title" id="about-title"><span data-i18n="about_title">Sobre mí</span> <span class="cursor" aria-hidden="true">_</span></h1>
+                    <div class="about__portrait hud-card hud-card--glow hud-frame--octagon reveal">
+                        <img src="/Img/Logo2.webp" alt="Ilustración de Silvestre programando en su escritorio"
+                            data-i18n-alt="about_portrait_alt" width="700" height="700" loading="lazy" decoding="async">
+                    </div>
+                </div>
+
+                <div class="about__main">
+                    <article class="whoami hud-card hud-card--tab reveal">
+                        <p class="hud-label whoami__label"><span class="hud-label__caret" aria-hidden="true">&gt;</span> whoami</p>
+                        <svg class="whoami__deco icon" aria-hidden="true"><use href="/Img/icons.svg#icon-code"></use></svg>
+                        <h2 class="whoami__name"><span data-i18n="about_im">Soy</span> <span class="accent">Silvestre Hernández</span></h2>
+                        <p class="whoami__role" data-i18n="about_role">Ingeniero en Tecnología de Software (UANL) • Desarrollador Full-Stack</p>
+                        <p class="whoami__bio" data-i18n="about_text">Soy desarrollador full-stack de Monterrey, apasionado por
+                            convertir ideas en productos digitales completos, escalables y útiles. Disfruto construir aplicaciones
+                            web con tecnologías modernas, diseñar interfaces limpias y resolver problemas reales a través del código.</p>
+                        <ul class="whoami__badges">
+                            <li class="badge"><svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-pin"></use></svg>Monterrey, MX</li>
+                            <li class="badge"><svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-laptop"></use></svg><span data-i18n="about_badge_open">Disponible</span></li>
+                            <li class="badge"><svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-briefcase"></use></svg><span data-i18n="about_badge_mode">Tiempo completo / Remoto</span></li>
+                        </ul>
+                    </article>
+
+                    <ul class="metrics">
+                        <li class="metric-card hud-card reveal">
+                            <svg class="metric-card__icon" aria-hidden="true"><use href="/Img/icons.svg#icon-code"></use></svg>
+                            <div><span class="metric-card__value">3+</span><span class="metric-card__label" data-i18n="metric_years">Años de experiencia</span></div>
+                        </li>
+                        <li class="metric-card hud-card reveal">
+                            <svg class="metric-card__icon" aria-hidden="true"><use href="/Img/icons.svg#icon-layers"></use></svg>
+                            <div><span class="metric-card__value">10+</span><span class="metric-card__label" data-i18n="metric_built">Proyectos construidos</span></div>
+                        </li>
+                        <li class="metric-card hud-card reveal">
+                            <svg class="metric-card__icon" aria-hidden="true"><use href="/Img/icons.svg#icon-users"></use></svg>
+                            <div><span class="metric-card__value">B2B</span><span class="metric-card__label" data-i18n="metric_b2b">Experiencia en producto</span></div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="drives hud-card reveal">
+                <p class="hud-label"><span class="hud-label__caret" aria-hidden="true">&gt;</span> what_drives_me <span class="hud-slashes" aria-hidden="true">/////</span></p>
+                <p class="drives__text" data-i18n="about_drives">Valoro el código limpio, las interfaces rápidas e intuitivas y el
+                    aprendizaje continuo. Siempre busco nuevos retos donde pueda aportar, crecer y generar un impacto real.</p>
+                <svg class="drives__art" viewBox="0 0 320 120" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="drives-sky" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#00E5FF" stop-opacity="0.25"></stop>
+                            <stop offset="1" stop-color="#00E5FF" stop-opacity="0"></stop>
+                        </linearGradient>
+                    </defs>
+                    <path d="M0 120 60 88 96 98 150 62 178 74 214 40 262 86 290 78 320 96 320 120z" fill="url(#drives-sky)"></path>
+                    <path d="M60 120 150 62 178 74 214 40 262 86 320 120z" fill="#041220"></path>
+                    <path d="M150 62 178 74 214 40 262 86" fill="none" stroke="#00E5FF" stroke-opacity="0.6" stroke-width="1.5"></path>
+                    <!-- Bandera en la cima -->
+                    <path d="M214 40V4" stroke="#B8D4E8" stroke-width="2"></path>
+                    <path d="M214 5h34l-7 9 7 9h-34z" fill="#0C2238" stroke="#00E5FF" stroke-width="1.2"></path>
+                    <text x="219" y="18" fill="#00E5FF" font-family="Fira Code, monospace" font-size="9">&lt;/&gt;</text>
+                    <!-- Escalador -->
+                    <g fill="#071B2E" stroke="#00E5FF" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+                        <circle cx="186" cy="38" r="4"></circle>
+                        <path d="M186 42 182 56 l-6 12 M182 56 l7 9 M185 45 l8 5 4 -6 M184 46 l-8 3"></path>
+                        <path d="M178 44 l7 -2 3 9 -8 3z"></path>
+                        <path d="M197 44 l4 26" stroke-width="1"></path>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="tech-bar hud-card hud-card--tab reveal">
+                <p class="tech-bar__label hud-label">
+                    <span class="hud-label__caret" aria-hidden="true">&gt;</span>
+                    <span class="tech-bar__cmd">technologies_i_work_with</span>
+                    <span class="hud-slashes" aria-hidden="true">/////</span>
+                </p>
+                <ul class="tech-bar__list">
+                    <li class="tech-chip"><i class="devicon-react-original colored" aria-hidden="true"></i>React</li>
+                    <li class="tech-chip"><i class="devicon-nextjs-plain" aria-hidden="true"></i>Next.js</li>
+                    <li class="tech-chip"><i class="devicon-typescript-plain colored" aria-hidden="true"></i>TypeScript</li>
+                    <li class="tech-chip"><i class="devicon-nestjs-original colored" aria-hidden="true"></i>NestJS</li>
+                    <li class="tech-chip"><i class="devicon-postgresql-plain colored" aria-hidden="true"></i>PostgreSQL</li>
+                    <li class="tech-chip"><i class="devicon-docker-plain colored" aria-hidden="true"></i>Docker</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Certificados -->
+        <section class="section container" id="section-certificate" aria-labelledby="certs-title">
+            <div class="section__head">
+                <p class="hud-label section__kicker"><span class="hud-label__caret" aria-hidden="true">&gt;</span> certificates.list</p>
+                <h2 class="section__title hud-title" id="certs-title"><span data-i18n="certs_title">Certificados</span> <span class="cursor" aria-hidden="true">_</span></h2>
+            </div>
+            <div class="certs hud-card hud-card--tab reveal">
+                <p class="hud-label certs__label"><span class="hud-label__caret" aria-hidden="true">&gt;</span> ls ./certificates <span class="hud-slashes" aria-hidden="true">/////</span></p>
+                <div class="carousel-wrapper">
+                    <button class="carousel-btn prev-btn" type="button" aria-label="Certificado anterior" data-i18n-aria="cert_prev">
+                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-chevron-left"></use></svg>
+                    </button>
+                    <div id="container-certificate">
+                        <div class="certificado">
+                            <img src="/Img/Certificados/Certificado_platzi_git.webp" alt="Certificado de Git (Platzi)"
+                                width="640" height="493" loading="lazy" decoding="async">
+                        </div>
+                        <div class="certificado">
+                            <img src="/Img/Certificados/Certificado_platzi_frontend.webp" alt="Certificado de Frontend (Platzi)"
+                                width="640" height="493" loading="lazy" decoding="async">
+                        </div>
+                        <div class="certificado">
+                            <img src="/Img/Certificados/Certificado_google_web.webp" alt="Certificado de desarrollo web (Google)"
+                                width="640" height="450" loading="lazy" decoding="async">
+                        </div>
+                        <div class="certificado">
+                            <img src="/Img/Certificados/HackathonArka.webp" alt="Certificado del Hackathon Arka" width="640"
+                                height="452" loading="lazy" decoding="async">
+                        </div>
+                        <div class="certificado">
+                            <img src="/Img/Certificados/DataRebels.webp" alt="Certificado de DataRebels" width="640" height="361"
+                                loading="lazy" decoding="async">
+                        </div>
+                        <div class="certificado">
+                            <img src="/Img/Certificados/Scrum.webp" alt="Certificado de Scrum" width="640" height="493"
+                                loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                    <button class="carousel-btn next-btn" type="button" aria-label="Certificado siguiente" data-i18n-aria="cert_next">
+                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-chevron-right"></use></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer" class="footer container">
+        <div class="footer__connect">
+            <p class="hud-label"><span class="hud-label__caret" aria-hidden="true">&gt;</span> connect_with_me <span class="hud-slashes" aria-hidden="true">////</span></p>
+            <span class="footer__sep" aria-hidden="true">|</span>
+            <ul class="footer__links">
+                <li>
+                    <a class="social-btn" href="https://github.com/silver442" target="_blank" rel="noopener noreferrer">
+                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-github"></use></svg>
+                        <span>GitHub</span>
+                        <svg class="icon social-btn__arrow" aria-hidden="true"><use href="/Img/icons.svg#icon-arrow-up-right"></use></svg>
+                    </a>
+                </li>
+                <li>
+                    <a class="social-btn" href="https://www.linkedin.com/in/silvestre-hernandez-822240244/" target="_blank" rel="noopener noreferrer">
+                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-linkedin"></use></svg>
+                        <span>LinkedIn</span>
+                        <svg class="icon social-btn__arrow" aria-hidden="true"><use href="/Img/icons.svg#icon-arrow-up-right"></use></svg>
+                    </a>
+                </li>
+                <li>
+                    <a class="social-btn js-mail" href="/contact/" data-user="silvestre.hdz.h" data-domain="gmail.com">
+                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-mail"></use></svg>
+                        <span>Email</span>
+                        <svg class="icon social-btn__arrow" aria-hidden="true"><use href="/Img/icons.svg#icon-arrow-up-right"></use></svg>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="footer__bar hud-card">
+            <p>&copy; <span id="year">2026</span> Silvestre Hernández Hernández</p>
+            <span class="footer__sep" aria-hidden="true">|</span>
+            <p data-i18n="footer_built">Diseñado y desarrollado por mí con HTML, CSS y JavaScript.</p>
+            <span class="footer__sep" aria-hidden="true">|</span>
+            <a class="footer__source" href="https://github.com/silver442/silver442.github.io" target="_blank" rel="noopener noreferrer">
+                <span aria-hidden="true">&lt;/&gt;</span>
+                <span data-i18n="footer_code">Ver código fuente</span>
+                <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-arrow-up-right"></use></svg>
+            </a>
+        </div>
+    </footer>
+
+    <script src="/js/translations.js?v=3.3"></script>
+    <script src="/js/main.js?v=3.3"></script>
+</body>
+
+</html>

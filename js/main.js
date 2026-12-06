@@ -118,7 +118,13 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Language toggle
+    // Language
+    function cvHref(lang) {
+        return lang === 'es'
+            ? '/docs/CV_Silvestre_DesarrolladorSoftware.pdf'
+            : '/docs/CV_Silvestre_SoftwareEngineer.pdf';
+    }
+
     function applyTexts(lang) {
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.dataset.i18n;
@@ -141,12 +147,16 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
-        const cvLink = document.getElementById('cv-download');
-        if (cvLink) {
-            cvLink.href = lang === 'es'
-                ? 'docs/CV_Silvestre_DesarrolladorSoftware.pdf'
-                : 'docs/CV_Silvestre_SoftwareEngineer.pdf';
-        }
+        document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+            const key = el.dataset.i18nAlt;
+            if (translations[lang][key] !== undefined) {
+                el.alt = translations[lang][key];
+            }
+        });
+
+        document.querySelectorAll('#cv-download, #resume-link').forEach(link => {
+            link.href = cvHref(lang);
+        });
 
         document.documentElement.lang = lang;
         localStorage.setItem('lang', lang);
@@ -161,25 +171,59 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // Language dropdown
+    const langBtn = document.getElementById('lang-btn');
+    const langList = document.getElementById('lang-list');
+    const langCurrent = document.getElementById('lang-current');
+    const langOptions = langList ? [...langList.querySelectorAll('[data-lang]')] : [];
+
     function updateSwitch(lang) {
-        const toggle = document.getElementById('lang-toggle');
-        const labelEs = document.getElementById('label-es');
-        const labelEn = document.getElementById('label-en');
-        if (toggle) toggle.checked = lang === 'en';
-        if (labelEs) labelEs.classList.toggle('active', lang === 'es');
-        if (labelEn) labelEn.classList.toggle('active', lang === 'en');
+        if (langCurrent) langCurrent.textContent = lang.toUpperCase();
+        langOptions.forEach(opt => opt.setAttribute('aria-checked', String(opt.dataset.lang === lang)));
     }
 
-    const langToggle = document.getElementById('lang-toggle');
+    function setLangMenu(open, focusSelected = false) {
+        langList.hidden = !open;
+        langBtn.setAttribute('aria-expanded', String(open));
+        if (open && focusSelected) {
+            (langOptions.find(opt => opt.dataset.lang === currentLang) || langOptions[0]).focus();
+        }
+    }
+
     applyLanguage(currentLang, false);
     updateSwitch(currentLang);
 
-    if (langToggle) {
-        langToggle.addEventListener('change', () => {
-            currentLang = langToggle.checked ? 'en' : 'es';
-            applyLanguage(currentLang);
-            updateSwitch(currentLang);
-            startTypewriter(currentLang);
+    if (langBtn && langList) {
+        langBtn.addEventListener('click', () => setLangMenu(langList.hidden, true));
+
+        langOptions.forEach((opt, i) => {
+            opt.addEventListener('click', () => {
+                setLangMenu(false);
+                langBtn.focus();
+                if (opt.dataset.lang === currentLang) return;
+                currentLang = opt.dataset.lang;
+                applyLanguage(currentLang);
+                updateSwitch(currentLang);
+            });
+
+            opt.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    const step = e.key === 'ArrowDown' ? 1 : -1;
+                    langOptions[(i + step + langOptions.length) % langOptions.length].focus();
+                }
+            });
+        });
+
+        langList.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' || e.key === 'Tab') {
+                setLangMenu(false);
+                if (e.key === 'Escape') langBtn.focus();
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!langList.hidden && !e.target.closest('.lang-menu')) setLangMenu(false);
         });
     }
 
@@ -187,15 +231,29 @@ document.addEventListener("DOMContentLoaded", () => {
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
         const submitBtn = document.getElementById('form-submit');
+        const submitLabel = document.getElementById('form-submit-label');
         const statusEl = document.getElementById('form-status');
+
+        function setStatus(key = '', type = '') {
+            statusEl.textContent = key ? translations[currentLang][key] : '';
+            statusEl.className = type ? `form-status ${type}` : 'form-status';
+        }
+
+        // "Clear" (and the reset after a successful send) also wipes the previous status
+        contactForm.addEventListener('reset', () => setStatus());
 
         contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
+            if (!contactForm.checkValidity()) {
+                setStatus('form_invalid', 'error');
+                contactForm.querySelector(':invalid').focus();
+                return;
+            }
+
             submitBtn.disabled = true;
-            submitBtn.textContent = translations[currentLang].form_sending;
-            statusEl.textContent = '';
-            statusEl.className = 'form-status';
+            submitLabel.textContent = translations[currentLang].form_sending;
+            setStatus();
 
             const data = {
                 name: contactForm.name.value,
@@ -215,74 +273,55 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
 
                 if (response.ok) {
-                    statusEl.textContent = translations[currentLang].form_success;
-                    statusEl.classList.add('success');
                     contactForm.reset();
+                    setStatus('form_success', 'success');
                 } else {
-                    statusEl.textContent = translations[currentLang].form_error;
-                    statusEl.classList.add('error');
+                    setStatus('form_error', 'error');
                 }
             } catch {
-                statusEl.textContent = translations[currentLang].form_error;
-                statusEl.classList.add('error');
+                setStatus('form_error', 'error');
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.textContent = translations[currentLang].form_submit;
+                submitLabel.textContent = translations[currentLang].form_submit;
             }
         });
     }
+
+    // Project filters
+    const filterBtns = document.querySelectorAll('[data-filter]');
+    const filterables = [...document.querySelectorAll('[data-categories]')];
+    const filterStatus = document.getElementById('filter-status');
+
+    function matchesFilter(el, filter) {
+        return filter === 'all' || el.dataset.categories.split(' ').includes(filter);
+    }
+
+    filterBtns.forEach(btn => {
+        const filter = btn.dataset.filter;
+        const count = filterables.filter(el => matchesFilter(el, filter)).length;
+        btn.querySelector('.filter-btn__count').textContent = `(${count})`;
+
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+            filterables.forEach(el => {
+                el.hidden = !matchesFilter(el, filter);
+                // Items revealed by the filter may never have crossed the scroll observer
+                el.classList.add('is-visible');
+            });
+            if (filterStatus) {
+                filterStatus.textContent = translations[currentLang].filter_status.replace('{n}', count);
+            }
+        });
+    });
 
     // Mail links: the address is assembled here so it never appears in plain text in the HTML
     document.querySelectorAll('.js-mail').forEach(link => {
         link.href = `mailto:${link.dataset.user}@${link.dataset.domain}`;
     });
 
-    // Typewriter
-    let twTimeout = null;
-    let twInterval = null;
-
-    function startTypewriter(lang) {
-        const el = document.getElementById('typewriter-text');
-        if (!el) return;
-
-        if (twTimeout) clearTimeout(twTimeout);
-        if (twInterval) clearInterval(twInterval);
-        el.textContent = '';
-
-        const phrase = translations[lang].hero_quote;
-
-        if (prefersReducedMotion) {
-            el.textContent = phrase;
-            return;
-        }
-
-        let i = 0;
-
-        const cursor = document.createElement('span');
-        cursor.classList.add('typewriter-cursor');
-        cursor.setAttribute('aria-hidden', 'true');
-        cursor.textContent = '|';
-        el.appendChild(cursor);
-
-        twTimeout = setTimeout(() => {
-            twTimeout = null;
-            twInterval = setInterval(() => {
-                if (i < phrase.length) {
-                    cursor.insertAdjacentText('beforebegin', phrase[i]);
-                    i++;
-                } else {
-                    clearInterval(twInterval);
-                    twInterval = null;
-                }
-            }, 45);
-        }, 600);
-    }
-
-    startTypewriter(currentLang);
-
     // Scroll reveal (items in the same group appear one after another)
     const revealItems = document.querySelectorAll('.reveal');
-    document.querySelectorAll('#container-projects, .timeline, .skills-category-container').forEach(group => {
+    document.querySelectorAll('#container-projects, .timeline, .metrics').forEach(group => {
         group.querySelectorAll(':scope > .reveal').forEach((item, i) => {
             item.style.setProperty('--reveal-delay', `${Math.min(i, 4) * 90}ms`);
         });
@@ -299,27 +338,6 @@ document.addEventListener("DOMContentLoaded", () => {
         revealItems.forEach(item => revealObserver.observe(item));
     } else {
         revealItems.forEach(item => item.classList.add('is-visible'));
-    }
-
-    // Active section in the navbar
-    const navLinks = document.querySelectorAll('.main-nav__item a');
-    const sections = [...navLinks]
-        .map(link => document.querySelector(link.getAttribute('href')))
-        .filter(Boolean);
-
-    if ('IntersectionObserver' in window && sections.length) {
-        const spyObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
-                navLinks.forEach(link => {
-                    const isActive = link.getAttribute('href') === `#${entry.target.id}`;
-                    link.classList.toggle('active', isActive);
-                    if (isActive) link.setAttribute('aria-current', 'true');
-                    else link.removeAttribute('aria-current');
-                });
-            });
-        }, { rootMargin: '-45% 0px -50% 0px' });
-        sections.forEach(section => spyObserver.observe(section));
     }
 
     // Footer year

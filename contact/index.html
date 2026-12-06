@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title_contact">Contacto | Silvestre Hernández</title>
+    <meta name="description" content="Contacta a Silvestre Hernández para oportunidades de tiempo completo, proyectos y colaboraciones.">
+    <link rel="canonical" href="https://silver442.github.io/contact/">
+    <meta name="theme-color" content="#020B14">
+
+    <!-- Open Graph / redes sociales -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Silvestre Hernández">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:title" content="Contacto | Silvestre Hernández">
+    <meta property="og:description" content="Contacta a Silvestre Hernández para oportunidades de tiempo completo, proyectos y colaboraciones.">
+    <meta property="og:image" content="https://silver442.github.io/Img/og-image.jpg">
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="600">
+    <meta property="og:url" content="https://silver442.github.io/contact/">
+    <meta name="twitter:card" content="summary">
+
+    <!-- Marca que JS está activo para habilitar las animaciones de entrada -->
+    <script>document.documentElement.classList.add('js');</script>
+
+    <link rel="icon" href="/Img/Logo.ico">
+    <link rel="apple-touch-icon" href="/Img/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/devicon.min.css">
+    <link rel="stylesheet" href="/css/tokens.css?v=3.3">
+    <link rel="stylesheet" href="/css/base.css?v=3.3">
+    <link rel="stylesheet" href="/css/hud.css?v=3.3">
+    <link rel="stylesheet" href="/css/sections.css?v=3.3">
+</head>
+
+<body>
+    <a class="skip-link" href="#content-main" data-i18n="skip_link">Saltar al contenido</a>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <nav class="navbar__inner hud-card" aria-label="Principal">
+            <a class="navbar__logo" href="/" aria-label="&lt;SH /&gt; Inicio" data-i18n-aria="nav_home">&lt;SH /&gt;</a>
+            <span class="navbar__divider" aria-hidden="true"></span>
+            <span class="navbar__progress" aria-hidden="true"></span>
+            <button class="hamburger" id="hamburger" type="button" aria-expanded="false" aria-controls="main-nav"
+                aria-label="Abrir menú" data-i18n-aria="nav_menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <div class="navbar__panel" id="main-nav">
+                <ul class="main-nav">
+                    <li class="main-nav__item"><a href="/about/" data-i18n="nav_about">Sobre mí</a></li>
+                    <li class="main-nav__item"><a href="/experience/" data-i18n="nav_experience">Experiencia</a></li>
+                    <li class="main-nav__item"><a href="/projects/" data-i18n="nav_projects">Proyectos</a></li>
+                    <li class="main-nav__item"><a href="/contact/" class="active" aria-current="page" data-i18n="nav_contact">Contacto</a></li>
+                </ul>
+                <div class="navbar__actions">
+                    <div class="lang-menu">
+                        <button class="lang-menu__btn" id="lang-btn" type="button" aria-haspopup="menu"
+                            aria-expanded="false" aria-controls="lang-list">
+                            <span class="visually-hidden" data-i18n="lang_label">Idioma:</span>
+                            <span id="lang-current">ES</span>
+                            <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-chevron"></use></svg>
+                        </button>
+                        <ul class="lang-menu__list hud-card" id="lang-list" role="menu" hidden>
+                            <li role="none"><button type="button" role="menuitemradio" data-lang="es" lang="es">ES <span>Español</span></button></li>
+                            <li role="none"><button type="button" role="menuitemradio" data-lang="en" lang="en">EN <span>English</span></button></li>
+                        </ul>
+                    </div>
+                    <a class="btn btn--primary btn--sm" id="resume-link" href="/docs/CV_Silvestre_DesarrolladorSoftware.pdf"
+                        target="_blank" rel="noopener noreferrer">
+                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-doc"></use></svg>
+                        <span data-i18n="nav_resume">CV</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="content-main">
+
+        <!-- Contacto -->
+        <section class="section container" id="section-contact" aria-labelledby="contact-title">
+            <div class="contact__grid">
+                <div class="contact__intro">
+                    <p class="hud-label section__kicker"><span class="hud-label__caret" aria-hidden="true">&gt;</span> contact.init()</p>
+                    <h1 class="contact__title hud-title" id="contact-title">
+                        <span data-i18n="contact_title_1">Construyamos algo grandioso</span>
+                        <span><span class="accent" data-i18n="contact_title_2">juntos.</span><span class="cursor" aria-hidden="true">_</span></span>
+                    </h1>
+                    <p class="contact__text" data-i18n="contact_intro">Estoy abierto a oportunidades de tiempo completo, proyectos
+                        interesantes y colaboraciones. Si crees que podemos trabajar juntos, escríbeme.</p>
+                    <dl class="facts">
+                        <div class="fact">
+                            <dt><span class="fact__icon" aria-hidden="true"><svg class="icon"><use href="/Img/icons.svg#icon-code"></use></svg></span><span data-i18n="fact_role">Rol</span></dt>
+                            <dd data-i18n="fact_role_value">Desarrollador Full-Stack</dd>
+                        </div>
+                        <div class="fact">
+                            <dt><span class="fact__icon" aria-hidden="true"><svg class="icon"><use href="/Img/icons.svg#icon-pin"></use></svg></span><span data-i18n="fact_location">Ubicación</span></dt>
+                            <dd data-i18n="fact_location_value">Monterrey, México</dd>
+                        </div>
+                        <div class="fact">
+                            <dt><span class="fact__icon" aria-hidden="true"><svg class="icon"><use href="/Img/icons.svg#icon-laptop"></use></svg></span><span data-i18n="fact_mode">Modalidad</span></dt>
+                            <dd data-i18n="fact_mode_value">Presencial • Remoto • Híbrido</dd>
+                        </div>
+                        <div class="fact">
+                            <dt><span class="fact__icon" aria-hidden="true"><svg class="icon"><use href="/Img/icons.svg#icon-calendar"></use></svg></span><span data-i18n="fact_availability">Disponibilidad</span></dt>
+                            <dd><span class="status-dot" aria-hidden="true"></span><span data-i18n="fact_availability_value">Abierto a nuevas oportunidades</span></dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <div class="contact-card hud-card hud-card--tab hud-card--glow reveal">
+                    <p class="hud-label contact-card__label"><span class="hud-label__caret" aria-hidden="true">&gt;</span> send_message() <span class="hud-slashes" aria-hidden="true">////</span></p>
+                    <div class="contact-card__body">
+                        <form id="contact-form" class="contact-form" novalidate>
+                            <div class="form-group">
+                                <label for="name" data-i18n="form_name">Nombre</label>
+                                <div class="field">
+                                    <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-user"></use></svg>
+                                    <input type="text" id="name" name="name" required autocomplete="name"
+                                        data-i18n-placeholder="form_name_ph" placeholder="Tu nombre">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email" data-i18n="form_email">Email</label>
+                                <div class="field">
+                                    <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-mail"></use></svg>
+                                    <input type="email" id="email" name="email" required autocomplete="email"
+                                        data-i18n-placeholder="form_email_ph" placeholder="tu@email.com">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="message" data-i18n="form_message">Mensaje</label>
+                                <div class="field field--area">
+                                    <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-message"></use></svg>
+                                    <textarea id="message" name="message" rows="4" required data-i18n-placeholder="form_msg_ph"
+                                        placeholder="Cuéntame sobre tu proyecto, oportunidad o idea..."></textarea>
+                                </div>
+                            </div>
+                            <!-- Campo trampa contra spam (Formspree lo descarta si viene lleno) -->
+                            <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+                            <div class="contact-form__actions">
+                                <button type="submit" id="form-submit" class="btn btn--primary">
+                                    <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-send"></use></svg>
+                                    <span id="form-submit-label" data-i18n="form_submit">Enviar mensaje</span>
+                                </button>
+                                <button type="reset" class="btn btn--secondary">
+                                    <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-refresh"></use></svg>
+                                    <span data-i18n="form_clear">Limpiar</span>
+                                </button>
+                            </div>
+                            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+                        </form>
+                        <div class="contact-card__art" aria-hidden="true">
+                            <img src="/Img/hud/setup.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer" class="footer container">
+        <div class="footer__connect">
+            <p class="hud-label"><span class="hud-label__caret" aria-hidden="true">&gt;</span> connect_with_me <span class="hud-slashes" aria-hidden="true">////</span></p>
+            <span class="footer__sep" aria-hidden="true">|</span>
+            <ul class="footer__links">
+                <li>
+                    <a class="social-btn" href="https://github.com/silver442" target="_blank" rel="noopener noreferrer">
+                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-github"></use></svg>
+                        <span>GitHub</span>
+                        <svg class="icon social-btn__arrow" aria-hidden="true"><use href="/Img/icons.svg#icon-arrow-up-right"></use></svg>
+                    </a>
+                </li>
+                <li>
+                    <a class="social-btn" href="https://www.linkedin.com/in/silvestre-hernandez-822240244/" target="_blank" rel="noopener noreferrer">
+                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-linkedin"></use></svg>
+                        <span>LinkedIn</span>
+                        <svg class="icon social-btn__arrow" aria-hidden="true"><use href="/Img/icons.svg#icon-arrow-up-right"></use></svg>
+                    </a>
+                </li>
+                <li>
+                    <a class="social-btn js-mail" href="/contact/" data-user="silvestre.hdz.h" data-domain="gmail.com">
+                        <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-mail"></use></svg>
+                        <span>Email</span>
+                        <svg class="icon social-btn__arrow" aria-hidden="true"><use href="/Img/icons.svg#icon-arrow-up-right"></use></svg>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="footer__bar hud-card">
+            <p>&copy; <span id="year">2026</span> Silvestre Hernández Hernández</p>
+            <span class="footer__sep" aria-hidden="true">|</span>
+            <p data-i18n="footer_built">Diseñado y desarrollado por mí con HTML, CSS y JavaScript.</p>
+            <span class="footer__sep" aria-hidden="true">|</span>
+            <a class="footer__source" href="https://github.com/silver442/silver442.github.io" target="_blank" rel="noopener noreferrer">
+                <span aria-hidden="true">&lt;/&gt;</span>
+                <span data-i18n="footer_code">Ver código fuente</span>
+                <svg class="icon" aria-hidden="true"><use href="/Img/icons.svg#icon-arrow-up-right"></use></svg>
+            </a>
+        </div>
+    </footer>
+
+    <script src="/js/translations.js?v=3.3"></script>
+    <script src="/js/main.js?v=3.3"></script>
+</body>
+
+</html>

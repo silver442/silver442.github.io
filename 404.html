@@ -6,46 +6,63 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Página no encontrada | Silvestre Hernández</title>
     <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#060D1F">
+    <meta name="theme-color" content="#020B14">
     <link rel="icon" href="/Img/Logo.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="/css/style.css?v=2.2">
+    <link rel="stylesheet" href="/css/tokens.css?v=3.3">
+    <link rel="stylesheet" href="/css/base.css?v=3.3">
+    <link rel="stylesheet" href="/css/hud.css?v=3.3">
     <style>
         .not-found {
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+            display: grid;
+            place-items: center;
+            padding: 24px 16px;
+        }
+
+        .not-found__card {
+            --tl: var(--cut-lg);
+            --tr: var(--cut-lg);
+            --br: var(--cut-lg);
+            --bl: var(--cut-lg);
+            display: grid;
+            justify-items: center;
             gap: 16px;
-            padding: 2rem;
+            width: min(560px, 100%);
+            padding: 40px 28px;
             text-align: center;
         }
 
         .not-found__code {
-            font-family: var(--font-heading);
-            font-size: 9.6rem;
+            font-family: var(--font-display);
+            font-size: clamp(7.2rem, 18vw, 11rem);
+            font-weight: 800;
             line-height: 1;
-            color: var(--primary-text);
+        }
+
+        .not-found h1 {
+            font-size: var(--text-xl);
         }
 
         .not-found p {
             max-width: 420px;
-            color: var(--text-muted);
-            font-size: var(--text-lg);
+            color: var(--text-secondary);
         }
     </style>
 </head>
 
 <body>
     <main class="not-found">
-        <span class="not-found__code">404</span>
-        <h1>Página no encontrada</h1>
-        <p>La página que buscas no existe o cambió de lugar. / The page you're looking for doesn't exist.</p>
-        <a href="/" class="btn-principal">Volver al inicio</a>
+        <div class="not-found__card hud-card hud-card--glow">
+            <p class="hud-label"><span class="hud-label__caret" aria-hidden="true">&gt;</span> GET $page — not_found <span class="hud-slashes" aria-hidden="true">////</span></p>
+            <span class="not-found__code accent">404<span class="cursor" aria-hidden="true">_</span></span>
+            <h1>Página no encontrada</h1>
+            <p>La página que buscas no existe o cambió de lugar. / The page you're looking for doesn't exist.</p>
+            <a href="/" class="btn btn--primary">Volver al inicio</a>
+        </div>
     </main>
 </body>
 
